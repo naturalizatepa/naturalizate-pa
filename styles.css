@@ -524,8 +524,25 @@ button { cursor: pointer; }
 @media (min-width: 861px) { .risk-list li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 .mobile-cta-bar { display: none; }
+/* With JavaScript the bar appears only while no lead form is on screen (all viewports). */
+body.bar-ready .mobile-cta-bar { display: none; opacity: 0; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; }
+body.bar-ready .mobile-cta-bar.is-visible { display: grid; opacity: 1; transform: none; }
+body.cta-bar-visible .floating-contact { display: none; }
+.final-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+.final-copy h2 { margin: 6px 0 10px; color: var(--navy); font: 500 25px/1.3 var(--serif); letter-spacing: -.01em; }
+.final-copy h2 em { font-style: italic; }
+.final-copy p { margin: 0 0 12px; color: var(--slate); font-size: 12px; line-height: 1.75; }
+.final-copy .check-list { margin: 0 0 16px; }
+.final-copy .check-list li { color: #40484f; font-size: 11.5px; line-height: 1.6; }
+.lead-card.plain { border: 1px solid var(--line); box-shadow: 0 10px 26px #0d1b2a14; }
+
+@media (min-width: 861px) {
+  body.bar-ready .mobile-cta-bar { left: 50%; right: auto; bottom: 18px; width: min(440px, calc(100% - 32px)); padding: 8px; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 12px 30px #0d1b2a33; transform: translate(-50%, 10px); }
+  body.bar-ready .mobile-cta-bar.is-visible { transform: translate(-50%, 0); }
+}
 
 @media (max-width: 860px) {
+  .final-grid { grid-template-columns: 1fr; gap: 24px; }
   .hero-lead { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "copy" "card" "aside"; gap: 26px; padding: 34px 24px 36px; }
   .hero-lead-text { margin-bottom: 2px; }
   .hero-points { margin-top: 2px; }

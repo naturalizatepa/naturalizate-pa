@@ -57,7 +57,7 @@ const searchEntries = [
   { title: "Evaluación de viabilidad", detail: "Revisión inicial del caso", href: "servicios.html#evaluacion", terms: "cedula e residencia elegibilidad" },
   { title: "Vías de naturalización", detail: "Residencia, reciprocidad y vínculos", href: "vias.html", terms: "pais origen arraigo familiar" },
   { title: "Auditoría Jurídica de Caso", detail: "US$49 · evaluación profesional", href: "index.html#auditoria", terms: "precio costo 49 auditoria abogado llamada" },
-  { title: "Evaluar mi situación", detail: "Formulario breve · parte superior de la portada", href: "index.html#calificacion", terms: "formulario preguntas whatsapp calificacion evaluar" },
+  { title: "Evaluar mi caso", detail: "Formulario breve · parte superior de la portada", href: "index.html#calificacion", terms: "formulario preguntas whatsapp calificacion evaluar" },
   { title: "Cómo funciona", detail: "4 pasos hasta la Auditoría Jurídica", href: "index.html#como-trabajamos", terms: "pasos proceso whatsapp auditoria como trabajamos" },
   { title: "Honorarios", detail: "Alcance y propuesta por escrito", href: "honorarios.html", terms: "precios tarifas costos" },
   { title: "Guía de requisitos", detail: "Guía completa del despacho", href: "guia.html", terms: "cedula e documentos requisitos" },
@@ -266,18 +266,19 @@ for (const item of document.querySelectorAll(".faq-item")) {
   });
 }
 
-/* Lead form above the fold: progress → WhatsApp message with the answers →
-   "next step" panel (the 4-step flow continues on WhatsApp). */
-const qualForm = document.querySelector("[data-qual-form]");
-if (qualForm) {
+/* Lead form(s): progress → WhatsApp message with the answers → "next step" panel
+   (the 4-step flow continues on WhatsApp). The page may hold more than one form
+   (top of the page and final section); each one is wired independently. */
+for (const qualForm of document.querySelectorAll("[data-qual-form]")) {
   const fields = [...qualForm.querySelectorAll("[data-qual-field]")];
   const required = fields.filter((field) => field.required);
-  const countLabel = document.getElementById("qual-count");
+  const countLabel = qualForm.querySelector("[data-qual-count]");
   const bar = qualForm.querySelector(".progress-track");
-  const fill = document.getElementById("qual-progress");
+  const fill = qualForm.querySelector("[data-qual-fill]");
   const status = qualForm.querySelector("[data-qual-status]");
   const success = qualForm.querySelector("[data-qual-success]");
   const reopen = qualForm.querySelector("[data-qual-reopen]");
+  const where = qualForm.closest("#evaluar") ? "final" : "portada";
   let started = false;
 
   const update = () => {
@@ -292,7 +293,7 @@ if (qualForm) {
     const onChange = () => {
       if (!started && field.value.trim()) {
         started = true;
-        track("evaluacion_iniciada", { formulario: "portada" });
+        track("evaluacion_iniciada", { formulario: where });
       }
       update();
     };
@@ -319,9 +320,36 @@ if (qualForm) {
       success.focus();
     }
     if (status) status.textContent = "";
-    track("evaluacion_completada", { formulario: "portada", campos: required.length });
-    track("whatsapp_click", { origen: "formulario_portada" });
+    track("evaluacion_completada", { formulario: where, campos: required.length });
+    track("whatsapp_click", { origen: where === "final" ? "formulario_final" : "formulario_portada" });
   });
+}
+
+/* Sticky action bar: shown on every viewport once the first form has scrolled out
+   of view, hidden again while any lead form is visible. Without JavaScript the bar
+   stays visible on mobile only (CSS fallback). */
+const ctaBar = document.querySelector(".mobile-cta-bar");
+if (ctaBar && "IntersectionObserver" in window) {
+  const watched = [...document.querySelectorAll("#calificacion, #evaluar")].filter(Boolean);
+  // Assume the top form is on screen at load so the bar never flashes before the observer reports.
+  const visibility = new Map(watched.map((el) => [el, el.id === "calificacion"]));
+  let visible = false;
+  const render = () => {
+    const anyFormVisible = [...visibility.values()].some(Boolean);
+    const show = !anyFormVisible;
+    if (show === visible) return;
+    visible = show;
+    document.body.classList.add("bar-ready");
+    ctaBar.classList.toggle("is-visible", show);
+    document.body.classList.toggle("cta-bar-visible", show);
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => visibility.set(entry.target, entry.isIntersecting));
+    render();
+  }, { threshold: 0 });
+  watched.forEach((el) => observer.observe(el));
+  document.body.classList.add("bar-ready");
+  render();
 }
 
 /* Click instrumentation for CTAs, WhatsApp links and the FAQ accordion. */
@@ -332,7 +360,7 @@ document.addEventListener("click", (event) => {
   const label = link.textContent.replace(/\s+/g, " ").trim().slice(0, 70);
   if (href.includes("wa.me")) {
     const origen = link.closest("[data-qual-success]") ? "formulario_portada"
-      : link.closest(".mobile-cta-bar") ? "barra_movil"
+      : link.closest(".mobile-cta-bar") ? "barra_fija"
       : link.closest(".floating-contact") ? "boton_flotante"
       : link.closest("#auditoria") ? "seccion_auditoria" : "enlace";
     track("whatsapp_click", { origen, texto: label });

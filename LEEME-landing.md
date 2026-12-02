@@ -37,13 +37,17 @@ FORMULARIO (arriba) → WHATSAPP → [Paso 2] Coordinar Auditoría US$49
 ```
 
 El formulario es el **paso 1** y está encima del pliegue; la sección «4 pasos» explica
-lo que ocurre después de enviar el mensaje por WhatsApp.
+lo que ocurre después de enviar el mensaje por WhatsApp. El mismo formulario se repite al
+final (`#evaluar`) para quien lee toda la página.
+
+Textos de CTA unificados: **«Evaluar mi caso»** (formulario gratuito) y **«Solicitar la
+Auditoría US$49»** (servicio profesional) en todas las secciones.
 
 ## 2. Estructura de la portada (`index.html`), en orden de lectura
 
 | # | Ancla | Contenido | Función |
 |---|---|---|---|
-| 1 | `#inicio` / `#calificacion` | **Héroe de conversión**: titular, 4 promesas, ficha del abogado y la **tarjeta-formulario** (Nombre, Nacionalidad, Situación migratoria, Tiempo de residencia, Vínculo familiar + comentario opcional). Botón verde **«Enviar por WhatsApp»**. | Captura inmediata |
+| 1 | `#inicio` / `#calificacion` | **Héroe de conversión**: titular-pregunta («¿Puede solicitar la nacionalidad panameña?»), 4 promesas orientadas al beneficio, ficha del abogado y la **tarjeta-formulario** (Nombre, Nacionalidad, Situación migratoria, Tiempo de residencia, Vínculo familiar + comentario opcional). Botón verde **«Enviar por WhatsApp»**. | Captura inmediata |
 | 2 | `#como-trabajamos` | **4 pasos**: 1) Envíe su caso por WhatsApp (gratuito) · 2) Coordine su Auditoría · US$49 · 3) Llamada con el Lic. Alfonso Villarreal · 4) Resultado y propuesta por escrito. | «Qué pasa después» |
 | 3 | `#servicios-inicio` | Dos puertas: Orientación Inicial Gratuita vs. Auditoría Jurídica (US$49). | Diferenciación de alcance |
 | 4 | `#despacho` | Presentación breve del despacho con retrato y firma. | Confianza |
@@ -53,8 +57,9 @@ lo que ocurre después de enviar el mensaje por WhatsApp.
 | 8 | `#abogado` | Perfil y principios del Lic. Alfonso Villarreal. | Autoridad |
 | 9 | `#preguntas` | 12 preguntas frecuentes (acordeón, sincronizadas con el JSON-LD `FAQPage`). | Objeciones |
 | 10 | `#contratacion` | 7 servicios posteriores bajo propuesta escrita. | Continuidad |
-| 11 | `#contacto` | Cierre: «Volver al formulario» + WhatsApp. | Segunda oportunidad |
-| — | barra móvil | En ≤860 px, barra fija inferior: **«Evaluar mi caso»** + **WhatsApp**. | Captura en móvil |
+| 11 | `#evaluar` | **Segundo formulario** (los mismos 5 campos) con «lo que recibe» a la izquierda. | Captura de quien leyó todo |
+| 12 | `#contacto` | Cierre: WhatsApp directo + «Solicitar la Auditoría US$49». | Canal directo |
+| — | barra fija | **«Evaluar mi caso»** + **WhatsApp»**; aparece cuando ningún formulario está en pantalla (todos los tamaños; sin JS, solo móvil). | Captura permanente |
 
 ## 3. Formulario (`#calificacion`)
 
@@ -83,7 +88,7 @@ Comentario: …
 
 | Quiero cambiar… | Editar |
 |---|---|
-| Preguntas / opciones del formulario | `lead_form()` en `pages_content.py` |
+| Preguntas / opciones del formulario (ambas instancias) | `lead_form()` en `pages_content.py` |
 | Textos del héroe y promesas | `lead_hero()` en `pages_content.py` |
 | Los 4 pasos | `STEPS` en `pages_content.py` |
 | Preguntas frecuentes | `FAQ` en `pages_content.py` (el HTML y el JSON-LD salen de la misma lista) |
@@ -98,7 +103,7 @@ Después: `python3 site_builder.py`.
 `app.js` empuja eventos a `window.dataLayer` (sin peticiones externas). Al añadir un
 contenedor GA4/TM leerá estos eventos: `visita_embudo`, `evaluacion_iniciada`,
 `evaluacion_completada`, `whatsapp_click` (con `origen`: `formulario_portada`,
-`barra_movil`, `boton_flotante`, `seccion_auditoria`, `enlace`), `cta_click`,
+`formulario_final`, `barra_fija`, `boton_flotante`, `seccion_auditoria`, `enlace`), `cta_click`,
 `auditoria_solicitada` y `faq_abierta`. Todos incluyen `utm_*` y `referrer` cuando existen.
 
 ## 6. Reglas editoriales que se mantienen

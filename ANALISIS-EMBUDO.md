@@ -1,7 +1,7 @@
 # Análisis del embudo comercial — Naturalízate.pa
 
 **Fecha:** 2 de diciembre de 2026 · **Alcance:** `index.html` (embudo comercial de 6 etapas
-en 11 secciones) y versión móvil · **Versión:** v7 (formulario encima del pliegue y recorrido en 4 pasos).
+en 12 secciones) y versión móvil · **Versión:** v7.1 (formulario encima del pliegue, recorrido en 4 pasos, segundo formulario final y CTA unificados).
 
 ---
 
@@ -18,7 +18,7 @@ Posicionamiento central:
 
 | # | Sección (`id`) | Etapa del embudo | Rol comercial |
 |---|---|---|---|
-| 1 | `#inicio` / `#calificacion` | Contacto / Calificación | **Héroe con el formulario encima del pliegue**: propuesta de valor, 4 promesas, ficha del abogado y tarjeta-formulario (5 preguntas) → «Enviar por WhatsApp» |
+| 1 | `#inicio` / `#calificacion` | Contacto / Calificación | **Héroe con el formulario encima del pliegue**: titular-pregunta, 4 promesas de beneficio, ficha del abogado y tarjeta-formulario (5 preguntas) → «Enviar por WhatsApp» |
 | 2 | `#como-trabajamos` | Calificación / Evaluación | **4 pasos** después del formulario: WhatsApp → coordinar Auditoría US$49 → llamada con el Lic. Villarreal → resultado y propuesta escrita |
 | 3 | `#servicios-inicio` | Contacto / Calificación | Separación explícita entre **Orientación Inicial Gratuita** y **Auditoría Jurídica de Caso (US$49)** |
 | 4 | `#despacho` | Confianza | Presentación breve del despacho |
@@ -28,7 +28,8 @@ Posicionamiento central:
 | 8 | `#abogado` | Confianza | Autoridad profesional del Lic. Alfonso Villarreal y especialidad en naturalización |
 | 9 | `#preguntas` | Confianza / Conversión | 12 preguntas frecuentes verificadas (sin promesas ni tarifas ocultas) |
 | 10 | `#contratacion` | Contratación | 7 servicios posteriores contratables por separado bajo propuesta escrita si el caso es viable |
-| 11 | `#contacto` + barra móvil | Conversión | Cierre «Volver al formulario» + WhatsApp; en móvil, barra fija «Evaluar mi caso» / «WhatsApp» |
+| 11 | `#evaluar` | Conversión | **Segundo formulario** al final para quien leyó toda la página |
+| 12 | `#contacto` + barra fija | Conversión | Cierre con WhatsApp y Auditoría US$49; barra fija «Evaluar mi caso» / «WhatsApp» cuando ningún formulario está en pantalla |
 
 ---
 

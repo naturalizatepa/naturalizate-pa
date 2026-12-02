@@ -167,7 +167,7 @@ Las tipografías están **autoalojadas en formato `.woff2`** (`assets/fonts/` y 
 | **No incluye** | Dictamen jurídico, revisión integral del expediente, análisis exhaustivo, determinación definitiva de elegibilidad, redacción legal ni garantía de aprobación. | Representación legal automática, presentación de solicitudes, recursos, procesos judiciales ni trámites administrativos posteriores (se cotizan aparte por escrito). |
 
 ### 6.2 Correspondencia entre el embudo y las secciones de `index.html` (orden de lectura)
-1. **`#inicio` / `#calificacion` (Contacto / Calificación):** Héroe de conversión con la propuesta de valor, cuatro promesas, ficha del Lic. Alfonso Villarreal y la **tarjeta-formulario encima del pliegue**; botón verde `ENVIAR POR WHATSAPP`. CTA secundario «Prefiero solicitar la Auditoría US$49» y enlace «Ver cómo funciona en 4 pasos».
+1. **`#inicio` / `#calificacion` (Contacto / Calificación):** Héroe de conversión con el titular-pregunta «¿Puede solicitar la nacionalidad panameña?», cuatro promesas orientadas al beneficio, ficha del Lic. Alfonso Villarreal y la **tarjeta-formulario encima del pliegue**; botón verde `ENVIAR POR WHATSAPP`. CTA secundario «Solicitar la Auditoría US$49» y enlace «Ver cómo funciona en 4 pasos».
 2. **`#como-trabajamos` (Calificación / Evaluación):** **4 pasos** desde el formulario: 1) Envíe su caso por WhatsApp (gratuito) · 2) Coordine su Auditoría · US$49 · 3) Llamada con el Lic. Alfonso Villarreal · 4) Resultado y propuesta por escrito. Coincide con el protocolo de atención de §7.2.
 3. **`#servicios-inicio` (Contacto / Calificación):** Contraste transparente entre Orientación Inicial Gratuita y Auditoría Jurídica de Caso (`US$49`).
 4. **`#despacho` (Confianza):** Presentación breve del despacho con retrato y firma.
@@ -177,7 +177,10 @@ Las tipografías están **autoalojadas en formato `.woff2`** (`assets/fonts/` y 
 8. **`#abogado` (Confianza):** Autoridad y especialización del Lic. Alfonso Villarreal.
 9. **`#preguntas` (Confianza / Conversión):** 12 preguntas frecuentes verificadas (sincronizadas con JSON-LD `FAQPage`).
 10. **`#contratacion` (Contratación):** 7 servicios jurídicos contratables posteriormente bajo propuesta escrita independiente si el caso resulta viable.
-11. **`#contacto` (Conversión):** Cierre con «Volver al formulario» y WhatsApp directo. En móvil (≤ 860 px) una barra fija inferior ofrece `EVALUAR MI CASO` (navy) y `WHATSAPP` (`#187942`).
+11. **`#evaluar` (Conversión):** Segundo formulario (los mismos 5 campos) para quien leyó toda la página, con «lo que recibe» a la izquierda.
+12. **`#contacto` (Conversión):** Cierre con WhatsApp directo y «Solicitar la Auditoría US$49». Una barra fija inferior —en todos los tamaños, visible solo cuando ningún formulario está en pantalla— ofrece `EVALUAR MI CASO` (navy) y `WHATSAPP` (`#187942`).
+
+Textos de CTA unificados en toda la portada: `EVALUAR MI CASO` para el formulario gratuito y `SOLICITAR LA AUDITORÍA US$49` para el servicio profesional.
 
 ### 6.3 Lógica del formulario de la portada (5 preguntas)
 Recoge: (1) Nombre, (2) Nacionalidad, (3) Situación migratoria actual, (4) Tiempo de residencia en Panamá y (5) Vínculo familiar con panameños, más un comentario opcional. Muestra una barra de progreso «n de 5 respondidas».  

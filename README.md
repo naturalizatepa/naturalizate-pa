@@ -4,7 +4,7 @@ Sitio estático del despacho **Naturalízate.pa**: landing de naturalización pa
 guía de requisitos y siete páginas de apoyo. Se publica en
 <https://naturalizatepa.github.io/naturalizate-pa/> sin build ni dependencias.
 
-- **Portada:** `index.html` — diseño editorial (masthead, menú con submenús, imagen panorámica, buscador, columna 75/25 y pie de tres columnas) con el contenido comercial del embudo: Orientación Inicial Gratuita frente a Auditoría Jurídica de Caso (**US$49**), marco constitucional, riesgos, 5 pasos de trabajo, perfil del abogado, 12 preguntas frecuentes, servicios posteriores y formulario de calificación de 8 preguntas que prepara un mensaje de WhatsApp. Las tipografías (`Playfair Display` e `Inter`) se sirven desde `assets/fonts`.
+- **Portada:** `index.html` — diseño editorial (masthead, menú con submenús, buscador y pie de tres columnas) orientado a conversión: **héroe con el formulario en la parte superior** (5 preguntas → mensaje de WhatsApp listo para enviar), recorrido en **4 pasos** hasta la Auditoría Jurídica de Caso (**US$49**), las dos puertas de entrada (Orientación Inicial Gratuita vs. Auditoría), presentación del despacho, marco constitucional, riesgos, oferta US$49, perfil del abogado, 12 preguntas frecuentes, servicios posteriores, cierre con WhatsApp y barra fija de acción en móvil. Las tipografías (`Playfair Display` e `Inter`) se sirven desde `assets/fonts`.
 - **Contenido:** `guia.html` es la única página indexable además de la portada.
 - **Apoyo:** `contacto`, `servicios`, `vias`, `honorarios`, `informacion-legal`,
   `verificacion` y `aviso-legal` (todas `noindex, follow`), más `404.html`.

@@ -83,8 +83,9 @@ de `#preguntas` como el bloque JSON-LD `FAQPage` para conservar la paridad exigi
 
 - La portada presenta de forma transparente las dos entradas (**Orientación Inicial Gratuita**
   y **Auditoría Jurídica de Caso por US$49**), el marco constitucional verificado, 5 riesgos
-  frecuentes, metodología de 5 pasos, perfil del Lic. Alfonso Villarreal, 12 FAQs, servicios
-  posteriores bajo propuesta independiente y el formulario de calificación de 8 preguntas.
+  frecuentes, recorrido en 4 pasos hasta la Auditoría Jurídica, perfil del Lic. Alfonso
+  Villarreal, 12 FAQs, servicios posteriores bajo propuesta independiente y el formulario
+  breve de 5 preguntas situado en la parte superior, que abre WhatsApp con las respuestas.
 - `guia.html` funciona como recurso informativo indexable de apoyo, enlazado desde la portada
   y alineado con la misma política comercial y jurídica.
 - Las páginas de apoyo (`servicios.html`, `honorarios.html`, `vias.html`,

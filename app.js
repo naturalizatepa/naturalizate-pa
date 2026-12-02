@@ -57,7 +57,8 @@ const searchEntries = [
   { title: "Evaluación de viabilidad", detail: "Revisión inicial del caso", href: "servicios.html#evaluacion", terms: "cedula e residencia elegibilidad" },
   { title: "Vías de naturalización", detail: "Residencia, reciprocidad y vínculos", href: "vias.html", terms: "pais origen arraigo familiar" },
   { title: "Auditoría Jurídica de Caso", detail: "US$49 · evaluación profesional", href: "index.html#auditoria", terms: "precio costo 49 auditoria abogado llamada" },
-  { title: "Evaluar mi situación", detail: "Formulario de calificación", href: "index.html#calificacion", terms: "formulario preguntas whatsapp calificacion" },
+  { title: "Evaluar mi situación", detail: "Formulario breve · parte superior de la portada", href: "index.html#calificacion", terms: "formulario preguntas whatsapp calificacion evaluar" },
+  { title: "Cómo funciona", detail: "4 pasos hasta la Auditoría Jurídica", href: "index.html#como-trabajamos", terms: "pasos proceso whatsapp auditoria como trabajamos" },
   { title: "Honorarios", detail: "Alcance y propuesta por escrito", href: "honorarios.html", terms: "precios tarifas costos" },
   { title: "Guía de requisitos", detail: "Guía completa del despacho", href: "guia.html", terms: "cedula e documentos requisitos" },
   { title: "Solvencia económica", detail: "Pruebas documentales", href: "informacion-legal.html#solvencia", terms: "ingresos carta bancaria trabajo" },
@@ -148,6 +149,21 @@ document.addEventListener("keydown", (event) => {
 
 const WA_NUMBER = "50762557583";
 
+/* Funnel measurement: events land in window.dataLayer (no external requests).
+   Paste a GA4 container later and it will read them; UTM parameters are attached. */
+window.dataLayer = window.dataLayer || [];
+const utmParams = new URLSearchParams(window.location.search);
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+function track(event, details = {}) {
+  const payload = { event, page: window.location.pathname, referrer: document.referrer || "", ...details };
+  UTM_KEYS.forEach((key) => {
+    const value = utmParams.get(key);
+    if (value) payload[key] = value;
+  });
+  window.dataLayer.push(payload);
+}
+
 function openWhatsApp(message) {
   const anchor = document.createElement("a");
   anchor.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -157,6 +173,10 @@ function openWhatsApp(message) {
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
+}
+
+function whatsappUrl(message) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
 const formLabels = {
@@ -242,36 +262,89 @@ for (const item of document.querySelectorAll(".faq-item")) {
     const open = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
+    if (open) track("faq_abierta", { pregunta: button.textContent.replace(/\s+/g, " ").trim().slice(0, 90) });
   });
 }
 
+/* Lead form above the fold: progress → WhatsApp message with the answers →
+   "next step" panel (the 4-step flow continues on WhatsApp). */
 const qualForm = document.querySelector("[data-qual-form]");
 if (qualForm) {
   const fields = [...qualForm.querySelectorAll("[data-qual-field]")];
+  const required = fields.filter((field) => field.required);
   const countLabel = document.getElementById("qual-count");
   const bar = qualForm.querySelector(".progress-track");
   const fill = document.getElementById("qual-progress");
   const status = qualForm.querySelector("[data-qual-status]");
+  const success = qualForm.querySelector("[data-qual-success]");
+  const reopen = qualForm.querySelector("[data-qual-reopen]");
+  let started = false;
+
   const update = () => {
-    const filled = fields.filter((field) => field.value).length;
-    countLabel.textContent = `${filled} de ${fields.length} respondidas`;
+    const filled = required.filter((field) => field.value.trim()).length;
+    countLabel.textContent = `${filled} de ${required.length} respondidas`;
+    bar.setAttribute("aria-valuemax", String(required.length));
     bar.setAttribute("aria-valuenow", String(filled));
-    fill.style.width = `${(filled / fields.length) * 100}%`;
+    fill.style.width = `${(filled / required.length) * 100}%`;
   };
-  fields.forEach((field) => field.addEventListener("change", update));
+
+  fields.forEach((field) => {
+    const onChange = () => {
+      if (!started && field.value.trim()) {
+        started = true;
+        track("evaluacion_iniciada", { formulario: "portada" });
+      }
+      update();
+    };
+    field.addEventListener("change", onChange);
+    field.addEventListener("input", onChange);
+  });
   update();
+
   qualForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!qualForm.reportValidity()) return;
-    const lines = fields.map((field) => `${field.name}: ${field.value}`);
-    const message = [
-      "Hola, completé el formulario de calificación de Naturalízate.pa.",
-      "",
-      ...lines,
-    ].join("\n");
+    const lines = ["Hola, les escribo desde el sitio de Naturalízate.pa. Completé el formulario para evaluar mi caso de naturalización.", ""];
+    for (const field of fields) {
+      const value = String(field.value).trim();
+      if (value) lines.push(`${field.name}: ${value}`);
+    }
+    const utmLine = UTM_KEYS.map((key) => utmParams.get(key) && `${key}=${utmParams.get(key)}`).filter(Boolean).join(" · ");
+    if (utmLine) lines.push("", `Origen: ${utmLine}`);
+    const message = lines.join("\n");
     openWhatsApp(message);
-    status.textContent = "Se preparó el mensaje de WhatsApp con sus respuestas. Revíselo y envíelo desde su aplicación.";
+    if (reopen) reopen.href = whatsappUrl(message);
+    if (success) {
+      success.hidden = false;
+      success.focus();
+    }
+    if (status) status.textContent = "";
+    track("evaluacion_completada", { formulario: "portada", campos: required.length });
+    track("whatsapp_click", { origen: "formulario_portada" });
   });
 }
+
+/* Click instrumentation for CTAs, WhatsApp links and the FAQ accordion. */
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  const href = link.getAttribute("href") || "";
+  const label = link.textContent.replace(/\s+/g, " ").trim().slice(0, 70);
+  if (href.includes("wa.me")) {
+    const origen = link.closest("[data-qual-success]") ? "formulario_portada"
+      : link.closest(".mobile-cta-bar") ? "barra_movil"
+      : link.closest(".floating-contact") ? "boton_flotante"
+      : link.closest("#auditoria") ? "seccion_auditoria" : "enlace";
+    track("whatsapp_click", { origen, texto: label });
+    if (/auditor/i.test(label)) track("auditoria_solicitada", { texto: label, medio: "whatsapp" });
+    return;
+  }
+  if (link.matches(".button-primary, .form-submit, .door-cta, .lead-submit, .mcb-form")) {
+    track("cta_click", { texto: label, destino: href });
+    if (href.endsWith("#auditoria")) track("auditoria_solicitada", { texto: label, medio: "ancla" });
+  }
+});
+
+if (document.body.dataset.page === "inicio") track("visita_embudo");
 
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -25,6 +25,9 @@ def wa_link(message=WA_WELCOME):
 
 WHATSAPP = wa_link()
 AUDIT_WHATSAPP = wa_link("Hola, quisiera solicitar la Auditoría Jurídica de Caso (US$49) con el Lic. Alfonso Villarreal.")
+EVAL_WHATSAPP = wa_link("Hola, quisiera evaluar mi caso de naturalización panameña con Naturalízate.pa.")
+
+WA_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.1 7.4l-4.8 1.1 1.2-4.6A8.3 8.3 0 1 1 20.4 11.7Z"/><path d="M8.5 8.3c.4-.3.8-.2 1 .3l.8 1.8c.1.3.1.5-.1.8l-.6.8c.8 1.4 1.9 2.4 3.3 3.1l.7-.7c.3-.2.5-.3.8-.2l1.8.7c.5.2.6.6.3 1-.5.8-1.2 1.2-2.1 1.2-3.3-.1-7-3.5-7.1-6.9 0-.8.4-1.5 1.2-1.9Z"/></svg>'
 
 RELATED = [
     ("index.html#auditoria", "Auditoría Jurídica · US$49"),
@@ -85,17 +88,17 @@ def columns(article, links=RELATED, title="Información de interés", extra="", 
     return f'<div class="content-columns {extra}"><article class="article-main">{article}{share_bar}</article>{related(links, title)}</div>'
 
 
-HOME = '''<h1>Su camino hacia la nacionalidad panameña comienza con una evaluación jurídica seria.</h1>
-      <div class="article-text home-article">
-        <figure class="portrait"><img src="assets/foto-alfonso-villarreal.jpg" alt="Retrato del Lic. Alfonso Villarreal" width="480" height="480" /><figcaption>Lic. Alfonso Villarreal</figcaption></figure>
-        <p>Gracias por su interés en nuestro sitio web y en nuestros servicios.</p>
-        <p>Naturalízate.pa es una oficina legal en Ciudad de Panamá enfocada en los procesos de nacionalidad panameña por naturalización. El despacho está dirigido por el <strong>Lic. Alfonso Villarreal, abogado idóneo en Panamá</strong>, y atiende cada caso de forma personalizada.</p>
-        <p>Sabemos que una solicitud de naturalización no comienza con llenar un formulario. Primero es necesario entender la historia migratoria, las fechas de residencia, la documentación disponible y la situación particular de quien desea iniciar el trámite. Por ello, nuestra labor comienza con una revisión de viabilidad y una explicación clara de los próximos pasos.</p>
-        <p>Hay dos formas de comenzar: una <a href="#servicios-inicio">orientación inicial gratuita</a> para clasificar su situación, o una <a href="#auditoria">Auditoría Jurídica de Caso por US$49</a> con el Lic. Alfonso Villarreal. En ambos casos explicamos el alcance antes de cualquier contratación.</p>
-        <p>Cuando corresponde avanzar, acompañamos la preparación del expediente, la presentación mediante abogado y el seguimiento de las etapas ante las autoridades panameñas. También orientamos sobre la documentación y el examen de naturalización que puedan corresponder al caso.</p>
-        <p>Nuestro objetivo es que cada persona tome decisiones informadas. No prometemos aprobaciones ni plazos que dependen del Estado; explicamos el alcance del trabajo, los honorarios y los posibles obstáculos antes de iniciar una representación.</p>
-        <p class="signature"><strong>Lic. Alfonso Villarreal</strong><br />Naturalízate.pa</p>
-      </div>'''
+ABOUT = '''<section class="home-band" id="despacho">
+  <div class="band-head"><span class="eyebrow">Sobre el despacho</span><h2>Una oficina legal enfocada exclusivamente en la <em>naturalización panameña</em>.</h2></div>
+  <div class="article-text home-article about-text">
+    <figure class="portrait"><img src="assets/foto-alfonso-villarreal.jpg" alt="Retrato del Lic. Alfonso Villarreal" width="480" height="480" loading="lazy" decoding="async" /><figcaption>Lic. Alfonso Villarreal</figcaption></figure>
+    <p>Naturalízate.pa es una oficina legal en Ciudad de Panamá enfocada en los procesos de nacionalidad panameña por naturalización. El despacho está dirigido por el <strong>Lic. Alfonso Villarreal, abogado idóneo en Panamá</strong>, y atiende cada caso de forma personalizada.</p>
+    <p>Sabemos que una solicitud de naturalización no comienza con llenar un formulario. Primero es necesario entender la historia migratoria, las fechas de residencia, la documentación disponible y la situación particular de quien desea iniciar el trámite. Por ello, nuestra labor comienza con una revisión de viabilidad y una explicación clara de los próximos pasos.</p>
+    <p>Cuando corresponde avanzar, acompañamos la preparación del expediente, la presentación mediante abogado y el seguimiento de las etapas ante las autoridades panameñas. También orientamos sobre la documentación y el examen de naturalización que puedan corresponder al caso.</p>
+    <p>Nuestro objetivo es que cada persona tome decisiones informadas. No prometemos aprobaciones ni plazos que dependen del Estado; explicamos el alcance del trabajo, los honorarios y los posibles obstáculos antes de iniciar una representación.</p>
+    <p class="signature"><strong>Lic. Alfonso Villarreal</strong><br />Naturalízate.pa</p>
+  </div>
+</section>'''
 
 DOORS = '''<section class="home-band alt" id="servicios-inicio">
   <div class="band-head"><span class="eyebrow">Dos puertas de entrada claras</span><h2>Orientación inicial gratuita o <em>Auditoría Jurídica de Caso</em></h2><p>Sepa exactamente qué recibe sin costo y qué comprende la evaluación jurídica profesional de US$49.</p></div>
@@ -124,7 +127,7 @@ DOORS = '''<section class="home-band alt" id="servicios-inicio">
   </div>
 </section>'''
 
-VIAS_HOME = '''<section class="home-band" id="quien-puede">
+VIAS_HOME = '''<section class="home-band alt" id="quien-puede">
   <div class="band-head"><span class="eyebrow">Marco constitucional y legal</span><h2>¿Quién puede solicitar la <em>nacionalidad panameña</em>?</h2><p>El artículo 10 de la Constitución Política contempla las vías principales para solicitar la Carta de Naturaleza, sujetas a la ley y reglamentación vigentes.</p></div>
   <div class="vias-grid">
     <article class="via-card"><span class="via-num">Art. 10, ordinal 1.º</span><h3>Naturalización por residencia</h3><p>Extranjeros mayores de edad con <strong>cinco (5) años consecutivos de residencia</strong> que declaren su voluntad de naturalizarse, renuncien expresamente a su nacionalidad de origen y comprueben el dominio del español y conocimientos básicos de geografía, historia y organización política panameñas.</p></article>
@@ -135,7 +138,7 @@ VIAS_HOME = '''<section class="home-band" id="quien-puede">
   <div class="inline-actions"><a class="button-primary" href="#calificacion">Evaluar mi situación <span aria-hidden="true">→</span></a><a class="text-action" href="vias.html">Ver vías en detalle ↗</a></div>
 </section>'''
 
-RISKS = '''<section class="home-band alt" id="riesgos">
+RISKS = '''<section class="home-band" id="riesgos">
   <div class="band-head"><span class="eyebrow">Prevención de errores</span><h2>¿Por qué revisar su caso <em>antes de presentar una solicitud</em>?</h2><p>Un expediente presentado sin evaluación jurídica previa puede exponerse a requerimientos evitables, retrasos prolongados o una negativa por aspectos que debieron verificarse antes.</p></div>
   <ol class="risk-list">
     <li><strong>Una cédula E antigua no garantiza por sí sola que se cumplan todos los requisitos.</strong><p>La cédula E acredita identidad de residente permanente, pero no sustituye la verificación integral de residencia consecutiva, arraigo, conducta, solvencia y cumplimiento documental.</p></li>
@@ -167,15 +170,15 @@ AUDIT = '''<section class="home-band audit-band" id="auditoria">
 </section>'''
 
 STEPS = '''<section class="home-band" id="como-trabajamos">
-  <div class="band-head"><span class="eyebrow">Recorrido claro</span><h2>¿Cómo trabajamos?</h2><p>Cinco pasos ordenados desde su primer contacto hasta una eventual contratación.</p></div>
-  <ol class="process-steps">
-    <li><span>01</span><div><strong>Nos contacta</strong><p>El interesado nos explica brevemente su nacionalidad, situación migratoria y necesidad.</p></div></li>
-    <li><span>02</span><div><strong>Calificamos su caso</strong><p>Identificamos qué información y documentos necesitamos para comprender su situación.</p></div></li>
-    <li><span>03</span><div><strong>Realizamos la auditoría · US$49</strong><p>El Lic. Alfonso Villarreal analiza el caso mediante una llamada telefónica y revisa la documentación pertinente.</p></div></li>
-    <li><span>04</span><div><strong>Determinamos las alternativas</strong><p>Explicamos los riesgos, requisitos y posibles vías jurídicas.</p></div></li>
-    <li><span>05</span><div><strong>Presentamos una propuesta</strong><p>Cuando corresponda, presentamos una propuesta de honorarios y alcance para la representación posterior.</p></div></li>
+  <div class="band-head"><span class="eyebrow">De su formulario a la Auditoría Jurídica</span><h2>Cuatro pasos claros <em>hasta la evaluación de su caso</em></h2><p>Sin llamadas en frío ni formularios interminables: usted controla cada paso desde WhatsApp y conoce el alcance y el costo antes de comprometerse.</p></div>
+  <ol class="flow-steps">
+    <li class="flow-step"><span class="flow-num">01</span><h3>Envíe su caso por WhatsApp</h3><p>Complete el <a href="#calificacion">formulario breve</a> y envíe el mensaje que se abre en WhatsApp. Recibirá una orientación inicial gratuita para clasificar su situación.</p><span class="flow-tag">Gratuito</span></li>
+    <li class="flow-step"><span class="flow-num">02</span><h3>Coordine su Auditoría · US$49</h3><p>Si corresponde avanzar, le indicamos cómo reservar la llamada: honorario único de US$49, comprobante de pago, su nombre completo y su disponibilidad de día y horario.</p><span class="flow-tag">Honorario único US$49</span></li>
+    <li class="flow-step featured"><span class="flow-num">03</span><h3>Llamada con el Lic. Alfonso Villarreal</h3><p>Se agenda la llamada telefónica. Antes, comparta los documentos que tenga a mano (resolución de residencia, cédula E, pasaporte) para aprovechar al máximo la evaluación de su situación migratoria, riesgos y alternativas jurídicas.</p><span class="flow-tag">Auditoría Jurídica de Caso</span></li>
+    <li class="flow-step"><span class="flow-num">04</span><h3>Resultado y propuesta por escrito</h3><p>Si su caso es viable, recibirá una propuesta de honorarios independiente con alcance, etapas y forma de pago. Si existen obstáculos, le explicamos qué conviene regularizar antes de presentar.</p><span class="flow-tag">Usted decide si contrata</span></li>
   </ol>
-  <p class="legal-small">No iniciamos trámites ni presentamos solicitudes sin haber revisado antes la documentación y las circunstancias reales de su caso.</p>
+  <div class="inline-actions"><a class="button-primary" href="#calificacion">Empezar por el paso 1 <span aria-hidden="true">→</span></a><a class="text-action" href="''' + AUDIT_WHATSAPP + '''" target="_blank" rel="noopener noreferrer">¿Ya decidió evaluarse? Solicite la Auditoría directamente ↗</a></div>
+  <p class="legal-small">No iniciamos trámites ni presentamos solicitudes sin haber revisado antes la documentación y las circunstancias reales de su caso. La Auditoría Jurídica de Caso es un servicio profesional independiente y no incluye representación posterior.</p>
 </section>'''
 
 PROFILE = '''<section class="home-band alt" id="abogado">
@@ -224,36 +227,72 @@ def nationality_options():
     return "\n".join(f'<option value="{name}">{name}</option>' for name in NATIONALITIES)
 
 
-def qualification_section():
-    years = "\n".join(f'<option value="{year}">{year}</option>' for year in range(2010, 2027))
-    return f'''<section class="home-band alt" id="calificacion">
-  <div class="band-head"><span class="eyebrow">Orientación inicial gratuita · Calificación de caso</span><h2>Evalúe preliminarmente <em>su situación</em></h2><p>Complete estas 8 preguntas breves para ayudarnos a clasificar su caso e identificar qué aspectos deben revisarse antes de recomendarle un procedimiento.</p></div>
-  <form class="qual-form" data-qual-form novalidate>
-    <div class="qual-progress"><span id="qual-count">0 de 8 respondidas</span><div class="progress-track" role="progressbar" aria-label="Preguntas completadas" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="qual-progress"></span></div></div>
-    <div class="qual-grid">
-      <p class="qual-field"><label for="q1"><span>1.</span> Nacionalidad</label><select id="q1" name="Nacionalidad" data-qual-field required><option value="">Seleccione su nacionalidad</option>{nationality_options()}<option value="Otra">Otra nacionalidad</option></select></p>
-      <p class="qual-field"><label for="q2"><span>2.</span> ¿Desde qué año reside en Panamá?</label><select id="q2" name="Año de residencia" data-qual-field required><option value="">Seleccione el año aproximado</option><option value="Antes de 2010">Antes de 2010</option><option value="2010 - 2015">Entre 2010 y 2015</option><option value="2016 - 2018">Entre 2016 y 2018</option>{years}<option value="Aún no resido en Panamá">Aún no resido en Panamá</option></select></p>
-      <p class="qual-field"><label for="q3"><span>3.</span> Tipo de residencia actual</label><select id="q3" name="Residencia actual" data-qual-field required><option value="">Seleccione una opción</option><option value="Residencia permanente">Residencia permanente</option><option value="Residencia provisional">Residencia provisional</option><option value="Cédula E">Cédula E</option><option value="Estatus migratorio irregular">Estatus migratorio irregular</option><option value="No resido en Panamá">No resido en Panamá</option></select></p>
-      <p class="qual-field"><label for="q4"><span>4.</span> ¿Tiene cédula E?</label><select id="q4" name="Cédula E" data-qual-field required><option value="">Seleccione una opción</option><option value="Sí">Sí</option><option value="No">No</option><option value="En trámite">En trámite</option></select></p>
-      <p class="qual-field"><label for="q5"><span>5.</span> ¿Desde cuándo tiene cédula E?</label><select id="q5" name="Fecha de cédula E" data-qual-field required><option value="">Seleccione una opción</option><option value="Menos de 3 años">Menos de 3 años</option><option value="Entre 3 y 5 años">Entre 3 y 5 años</option><option value="Más de 5 años">Más de 5 años</option><option value="No tengo cédula E">No tengo cédula E</option></select></p>
-      <p class="qual-field"><label for="q6"><span>6.</span> ¿Ha salido de Panamá durante su residencia?</label><select id="q6" name="Ausencias" data-qual-field required><option value="">Seleccione una opción</option><option value="No he salido">No he salido</option><option value="Salidas breves y esporádicas">Salidas breves y esporádicas</option><option value="Salidas prolongadas o frecuentes">Salidas prolongadas o frecuentes</option></select></p>
-      <p class="qual-field"><label for="q7"><span>7.</span> ¿Se encuentra actualmente en Panamá?</label><select id="q7" name="Ubicación actual" data-qual-field required><option value="">Seleccione una opción</option><option value="Sí, en Panamá">Sí, en Panamá</option><option value="No, estoy en el extranjero">No, estoy en el extranjero</option></select></p>
-      <p class="qual-field"><label for="q8"><span>8.</span> ¿Tiene vínculo familiar con ciudadanos panameños?</label><select id="q8" name="Vínculo familiar" data-qual-field required><option value="">Seleccione una opción</option><option value="Cónyuge panameño(a)">Cónyuge panameño(a)</option><option value="Hijos nacidos en Panamá">Hijos nacidos en Panamá</option><option value="Otro familiar panameño">Otro familiar panameño</option><option value="Sin vínculo familiar">Sin vínculo familiar</option></select></p>
-    </div>
-    <div class="qual-actions"><button class="form-submit" type="submit">Enviar mi información por WhatsApp <span aria-hidden="true">↗</span></button><a class="text-action" href="#auditoria">Prefiero la auditoría de US$49 ↗</a></div>
-    <p class="form-note">Gracias por compartir su información. Sus respuestas nos permitirán conocer mejor su situación y determinar qué aspectos deben revisarse antes de recomendarle un procedimiento. Este formulario no emite un dictamen ni determina elegibilidad; abre un mensaje de WhatsApp que usted revisa y envía.</p>
-    <p class="form-note qual-status" data-qual-status role="status"></p>
-  </form>
+def options(items):
+    return "".join(f'<option value="{item}">{item}</option>' for item in items)
+
+
+def lead_form():
+    """Brief qualification form shown above the fold; it opens WhatsApp with the answers."""
+    return f'''<form class="qual-form lead-form" data-qual-form aria-labelledby="lead-form-title" novalidate>
+      <p class="lead-step">Paso 1 de 4 · Formulario breve</p>
+      <h2 id="lead-form-title">Evalúe su situación</h2>
+      <p class="lead-intro">Responda 5 preguntas breves. Toma aproximadamente un minuto.</p>
+      <div class="lead-grid">
+        <p class="qual-field lead-span"><label for="lead-name"><span>1.</span> Nombre</label><input id="lead-name" name="Nombre" type="text" placeholder="Su nombre" autocomplete="name" data-qual-field required /></p>
+        <p class="qual-field"><label for="lead-nationality"><span>2.</span> Nacionalidad</label><select id="lead-nationality" name="Nacionalidad" data-qual-field required><option value="">Seleccione</option>{nationality_options()}<option value="Otra">Otra nacionalidad</option></select></p>
+        <p class="qual-field"><label for="lead-status"><span>3.</span> Situación migratoria actual</label><select id="lead-status" name="Situación migratoria" data-qual-field required><option value="">Seleccione</option>{options(["Cédula E · residencia permanente", "Residencia permanente (cédula E en trámite)", "Residencia provisional", "Estatus irregular o en regularización", "Aún no resido en Panamá"])}</select></p>
+        <p class="qual-field"><label for="lead-years"><span>4.</span> Tiempo de residencia en Panamá</label><select id="lead-years" name="Tiempo de residencia" data-qual-field required><option value="">Seleccione</option>{options(["Más de 5 años", "Entre 3 y 5 años", "Entre 1 y 3 años", "Menos de 1 año", "Aún no resido en Panamá"])}</select></p>
+        <p class="qual-field"><label for="lead-family"><span>5.</span> Vínculo familiar con panameños</label><select id="lead-family" name="Vínculo familiar" data-qual-field required><option value="">Seleccione</option>{options(["Cónyuge panameño(a)", "Hijos nacidos en Panamá", "Otro familiar panameño", "Sin vínculo familiar"])}</select></p>
+        <p class="qual-field lead-span"><label for="lead-message">Cuéntenos brevemente su situación <small>(opcional)</small></label><textarea id="lead-message" name="Comentario" rows="2" placeholder="Por ejemplo: tengo cédula E desde 2017 y suelo salir del país unos meses al año." data-qual-field></textarea></p>
+      </div>
+      <div class="qual-progress"><span id="qual-count">0 de 5 respondidas</span><div class="progress-track" role="progressbar" aria-label="Preguntas completadas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="qual-progress"></span></div></div>
+      <button class="lead-submit" type="submit">{WA_ICON} Enviar por WhatsApp</button>
+      <p class="form-note">Al enviar se abre WhatsApp con su mensaje listo para que lo revise y lo envíe al +507 6255-7583. No guardamos sus datos en esta página.</p>
+      <div class="lead-success" data-qual-success hidden tabindex="-1">
+        <p class="lead-success-title">Paso 1 completado · revise y envíe el mensaje</p>
+        <p>Se abrió WhatsApp con sus respuestas. Pulse <strong>Enviar</strong> en WhatsApp para que recibamos su caso y podamos darle la orientación inicial gratuita. Si la aplicación no se abrió, use el botón.</p>
+        <a class="lead-submit" data-qual-reopen href="https://wa.me/{WA_NUMBER}" target="_blank" rel="noopener noreferrer">{WA_ICON} Abrir WhatsApp de nuevo</a>
+        <a class="text-action" href="#como-trabajamos">Ver qué sigue: los 4 pasos →</a>
+      </div>
+      <p class="form-note qual-status" data-qual-status role="status"></p>
+    </form>'''
+
+
+def lead_hero():
+    """Conversion hero: value proposition on the left, the form on the right (above the fold)."""
+    return f'''<section class="hero-lead" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <span class="eyebrow on-dark">Naturalización panameña · Orientación inicial gratuita</span>
+    <h1 id="hero-title">Su camino hacia la nacionalidad panameña comienza con una <em>evaluación jurídica seria</em>.</h1>
+    <p class="hero-lead-text">Cuéntenos su situación en un minuto. Recibirá una orientación inicial gratuita por WhatsApp y sabrá si corresponde avanzar a la Auditoría Jurídica de Caso (US$49) con el Lic. Alfonso Villarreal.</p>
+  </div>
+  <div class="lead-card" id="calificacion">{lead_form()}</div>
+  <div class="hero-aside">
+    <ul class="check-list hero-points">
+      <li>Orientación inicial gratuita y sin compromiso.</li>
+      <li>Auditoría Jurídica de Caso · US$49 · honorario único y transparente.</li>
+      <li>Atención a distancia: WhatsApp y llamada telefónica.</li>
+      <li>Sin promesas de aprobación: evaluación seria y sustentada.</li>
+    </ul>
+    <div class="hero-trust"><img src="perfil-villarreal-132.webp" alt="" width="44" height="44" decoding="async" /><p><strong>Lic. Alfonso Villarreal</strong> · Abogado idóneo en Panamá<br />Scotia Plaza, Piso 7 · Ciudad de Panamá</p></div>
+    <div class="hero-actions"><a class="button-primary outline-light" href="#auditoria">Prefiero solicitar la Auditoría US$49 <span aria-hidden="true">→</span></a><a class="text-action on-dark" href="#como-trabajamos">Ver cómo funciona en 4 pasos</a></div>
+  </div>
 </section>'''
+
+
+MOBILE_BAR = f'''<div class="mobile-cta-bar" aria-label="Acciones rápidas">
+      <a class="mcb-form" href="#calificacion">Evaluar mi caso</a>
+      <a class="mcb-wa" href="{EVAL_WHATSAPP}" target="_blank" rel="noopener noreferrer">{WA_ICON} WhatsApp</a>
+    </div>'''
 
 
 CLOSING = '''<section class="home-band closing-band" id="contacto">
   <div>
     <span class="eyebrow on-dark">Siguiente paso</span>
     <h2>Conversemos sobre su caso.</h2>
-    <p>Escríbanos por WhatsApp o utilice el formulario. Le indicaremos cómo continuar con la evaluación antes de cualquier contratación.</p>
+    <p>Complete el formulario de la parte superior y envíelo por WhatsApp, o escríbanos directamente. Le indicaremos cómo continuar con la evaluación antes de cualquier contratación.</p>
   </div>
-  <div class="inline-actions"><a class="button-primary light" href="''' + WHATSAPP + '''" target="_blank" rel="noopener noreferrer">WhatsApp +507 6255-7583 <span aria-hidden="true">↗</span></a><a class="button-primary outline-light" href="contacto.html">Formulario de contacto</a></div>
+  <div class="inline-actions"><a class="button-primary light" href="#calificacion">Volver al formulario <span aria-hidden="true">↑</span></a><a class="button-primary outline-light" href="''' + WHATSAPP + '''" target="_blank" rel="noopener noreferrer">WhatsApp +507 6255-7583 <span aria-hidden="true">↗</span></a></div>
 </section>'''
 
 
@@ -302,25 +341,14 @@ CONTACT = '''<div class="page-heading"><span class="eyebrow">Contáctenos</span>
       <form class="contact-form contact-main-form" data-wa-form><div class="form-row"><label for="main-name">Nombre <span aria-hidden="true">*</span></label><input id="main-name" name="nombre" type="text" autocomplete="name" required /></div><div class="form-row"><label for="main-email">Correo electrónico <span aria-hidden="true">*</span></label><input id="main-email" name="correo" type="email" autocomplete="email" required /></div><div class="form-row"><label for="main-phone">Teléfono o WhatsApp</label><input id="main-phone" name="telefono" type="tel" autocomplete="tel" /></div><div class="form-row"><label for="main-country">País de origen (opcional)</label><input id="main-country" name="pais" type="text" autocomplete="country-name" /></div><div class="form-row"><label for="main-message">Mensaje <span aria-hidden="true">*</span></label><textarea id="main-message" name="mensaje" rows="5" required></textarea></div><label class="check-line"><input type="checkbox" name="novedades" value="Sí" /> Me interesa recibir novedades legales por correo</label><div class="contact-form-actions"><button class="form-submit" type="submit">Enviar consulta <span aria-hidden="true">→</span></button><a class="text-action" href="''' + WHATSAPP + '''" target="_blank" rel="noopener noreferrer">Prefiero WhatsApp ↗</a></div><p class="form-note" data-form-status role="status">Al enviar, se abrirá WhatsApp con sus datos para que revise y confirme el mensaje. La página no almacena su información.</p></form>
       <section class="content-section" id="mapa"><h2>Visítenos en Ciudad de Panamá</h2><p><strong>Scotia Plaza, Piso 7</strong> · Avenida Federico Boyd, Ciudad de Panamá. Coordine su visita previamente con el despacho.</p><div class="map-load" data-map-container><div class="map-load-inner"><span aria-hidden="true">⌖</span><p>Mapa interactivo disponible bajo solicitud.</p><button type="button" data-load-map>Cargar mapa de ubicación</button><small>Al cargarlo, Google Maps recibirá información técnica de su navegador.</small></div></div></section>'''
 
-HOME_BODY = columns(
-    HOME,
-    [
-        ("#auditoria", "Auditoría Jurídica · US$49"),
-        ("#calificacion", "Evaluar mi situación"),
-        ("#quien-puede", "Quién puede solicitar la nacionalidad"),
-        ("#riesgos", "Por qué revisar su caso antes de presentar"),
-        ("#como-trabajamos", "Cómo trabajamos, paso a paso"),
-        ("#preguntas", "Preguntas frecuentes"),
-        ("#contratacion", "Servicios posteriores"),
-        ("informacion-legal.html#proceso", "Etapas del proceso"),
-        ("honorarios.html", "Honorarios del despacho"),
-    ],
-    extra="home-columns",
-    share=False,
-) + DOORS + VIAS_HOME + RISKS + AUDIT + STEPS + PROFILE + faq_section() + CONTRACT + qualification_section() + CLOSING
+# Home funnel, in reading order: the hero (with the form) is injected by
+# site_builder as `hero`; SEARCH follows; then the body below.
+#   formulario → 4 pasos → dos puertas → despacho → quién puede → riesgos
+#   → auditoría US$49 → abogado → preguntas → contratación → cierre.
+HOME_BODY = STEPS + DOORS + ABOUT + VIAS_HOME + RISKS + AUDIT + PROFILE + faq_section() + CONTRACT + CLOSING
 
 PAGES = {
-    "index.html": {"title": "Naturalización panameña · Auditoría Jurídica de Caso US$49 | Naturalízate.pa", "description": "Su camino hacia la nacionalidad panameña comienza con una evaluación jurídica seria. Orientación inicial gratuita y Auditoría Jurídica de Caso por US$49 con el Lic. Alfonso Villarreal.", "active": "inicio", "home": True, "robots": "index, follow", "body": HOME_BODY},
+    "index.html": {"title": "Naturalización panameña · Auditoría Jurídica de Caso US$49 | Naturalízate.pa", "description": "Complete el formulario y reciba orientación inicial gratuita por WhatsApp. Si corresponde avanzar, Auditoría Jurídica de Caso por US$49 con el Lic. Alfonso Villarreal, abogado en Ciudad de Panamá.", "active": "inicio", "home": True, "robots": "index, follow", "hero": lead_hero(), "body": HOME_BODY, "body_class": "has-mobile-bar", "after_footer": MOBILE_BAR},
     "servicios.html": {"title": "Áreas de práctica | Naturalízate.pa", "description": "Evaluación de viabilidad, expediente, representación y seguimiento para procesos de naturalización en Panamá.", "active": "servicios", "body": columns(SERVICES)},
     "vias.html": {"title": "Vías de naturalización | Naturalízate.pa", "description": "Información general sobre residencia, reciprocidad y vínculos a considerar en una solicitud de naturalización panameña.", "active": "vias", "body": columns(VIAS)},
     "honorarios.html": {"title": "Honorarios y alcance | Naturalízate.pa", "description": "Auditoría Jurídica de Caso por US$49 y propuesta de honorarios personalizada para los servicios posteriores de naturalización en Panamá.", "active": "honorarios", "body": columns(HONORARIOS)},

@@ -153,7 +153,7 @@ Las tipografías están **autoalojadas en formato `.woff2`** (`assets/fonts/` y 
 ```
 ┌──────────────┐   ┌────────────────┐   ┌──────────────┐   ┌──────────────┐   ┌────────────────────┐   ┌────────────────┐
 │ 1. CONTACTO  │ → │ 2. CALIFICACIÓN│ → │ 3. CONFIANZA │ → │ 4. CONVERSIÓN│ → │ 5. EVALUACIÓN      │ → │ 6. CONTRATACIÓN│
-│ Tráfico web  │   │ 8 preguntas    │   │ Marco legal  │   │ Elección de  │   │ Auditoría Jurídica │   │ Propuesta      │
+│ Tráfico web  │   │ 5 preguntas    │   │ Marco legal  │   │ Elección de  │   │ Auditoría Jurídica │   │ Propuesta      │
 │ y puerta A   │   │ + WhatsApp     │   │ y autoridad  │   │ Auditoría    │   │ US$49 (llamada)    │   │ escrita        │
 └──────────────┘   └────────────────┘   └──────────────┘   └──────────────┘   └────────────────────┘   └────────────────┘
 ```
@@ -162,32 +162,36 @@ Las tipografías están **autoalojadas en formato `.woff2`** (`assets/fonts/` y 
 | Dimensión | Puerta A: Orientación Inicial Gratuita | Puerta B: Auditoría Jurídica de Caso (US$49) |
 |---|---|---|
 | **Costo** | Gratuita | **US$49** (precio visible y público) |
-| **Modalidad** | Contacto breve / formulario de 8 preguntas + WhatsApp | **Llamada telefónica con el Lic. Alfonso Villarreal** |
+| **Modalidad** | Contacto breve / formulario de 5 preguntas (portada) + WhatsApp | **Llamada telefónica con el Lic. Alfonso Villarreal** |
 | **Incluye** | Nacionalidad, situación migratoria general, necesidad, preguntas preliminares para clasificar el caso y orientación sobre el siguiente paso. | Análisis de antecedentes, revisión de documentación pertinente aportada por el cliente, evaluación migratoria, riesgos y obstáculos, alternativas jurídicas, requisitos y próximos pasos. |
 | **No incluye** | Dictamen jurídico, revisión integral del expediente, análisis exhaustivo, determinación definitiva de elegibilidad, redacción legal ni garantía de aprobación. | Representación legal automática, presentación de solicitudes, recursos, procesos judiciales ni trámites administrativos posteriores (se cotizan aparte por escrito). |
 
-### 6.2 Correspondencia entre el embudo y las 10 secciones de `index.html`
-1. **`#inicio` (Contacto):** Propuesta de valor + tarjeta del Lic. Alfonso Villarreal + CTAs `EVALUAR MI SITUACIÓN` y `CONOCER EL PROCESO`.
-2. **`#servicios-inicio` (Contacto / Calificación):** Contraste transparente entre Orientación Inicial Gratuita y Auditoría Jurídica de Caso (`US$49`).
-3. **`#quien-puede` (Confianza):** Art. 10 (3 vías constitucionales), requisitos a verificar, autoridades competentes y precisión sobre Arts. 10, 12, 13 y 14.
-4. **`#riesgos` (Confianza):** 5 riesgos frecuentes que explican por qué evaluar antes de presentar.
-5. **`#auditoria` (Conversión / Evaluación):** Sección dedicada a la **Auditoría Jurídica de Caso — US$49** con modalidad, alcances y aclaración de servicio independiente.
-6. **`#como-trabajamos` (Confianza / Evaluación):** Proceso en 5 pasos claros (1. Nos contacta, 2. Calificamos su caso, 3. Realizamos la auditoría, 4. Determinamos las alternativas, 5. Presentamos una propuesta).
-7. **`#abogado` (Confianza):** Autoridad y especialización del Lic. Alfonso Villarreal.
-8. **`#preguntas` (Confianza / Conversión):** 12 preguntas frecuentes verificadas (sincronizadas con JSON-LD `FAQPage`).
-9. **`#contratacion` (Contratación):** 7 servicios jurídicos contratables posteriormente bajo propuesta escrita independiente si el caso resulta viable.
-10. **`#calificacion` y `#contacto` (Calificación / Conversión):** Formulario de 8 preguntas no diagnóstico + botón `ENVIAR MI INFORMACIÓN POR WHATSAPP` + cierre de contacto directo.
+### 6.2 Correspondencia entre el embudo y las secciones de `index.html` (orden de lectura)
+1. **`#inicio` / `#calificacion` (Contacto / Calificación):** Héroe de conversión con el titular-pregunta «¿Puede solicitar la nacionalidad panameña?», cuatro promesas orientadas al beneficio, ficha del Lic. Alfonso Villarreal y la **tarjeta-formulario encima del pliegue**; botón verde `ENVIAR POR WHATSAPP`. CTA secundario «Solicitar la Auditoría US$49» y enlace «Ver cómo funciona en 4 pasos».
+2. **`#como-trabajamos` (Calificación / Evaluación):** **4 pasos** desde el formulario: 1) Envíe su caso por WhatsApp (gratuito) · 2) Coordine su Auditoría · US$49 · 3) Llamada con el Lic. Alfonso Villarreal · 4) Resultado y propuesta por escrito. Coincide con el protocolo de atención de §7.2.
+3. **`#servicios-inicio` (Contacto / Calificación):** Contraste transparente entre Orientación Inicial Gratuita y Auditoría Jurídica de Caso (`US$49`).
+4. **`#despacho` (Confianza):** Presentación breve del despacho con retrato y firma.
+5. **`#quien-puede` (Confianza):** Art. 10 (3 vías constitucionales), requisitos a verificar, autoridades competentes y precisión sobre Arts. 10, 12, 13 y 14.
+6. **`#riesgos` (Confianza):** 5 riesgos frecuentes que explican por qué evaluar antes de presentar.
+7. **`#auditoria` (Conversión / Evaluación):** Sección dedicada a la **Auditoría Jurídica de Caso — US$49** con modalidad, alcances y aclaración de servicio independiente.
+8. **`#abogado` (Confianza):** Autoridad y especialización del Lic. Alfonso Villarreal.
+9. **`#preguntas` (Confianza / Conversión):** 12 preguntas frecuentes verificadas (sincronizadas con JSON-LD `FAQPage`).
+10. **`#contratacion` (Contratación):** 7 servicios jurídicos contratables posteriormente bajo propuesta escrita independiente si el caso resulta viable.
+11. **`#evaluar` (Conversión):** Segundo formulario (los mismos 5 campos) para quien leyó toda la página, con «lo que recibe» a la izquierda.
+12. **`#contacto` (Conversión):** Cierre con WhatsApp directo y «Solicitar la Auditoría US$49». Una barra fija inferior —en todos los tamaños, visible solo cuando ningún formulario está en pantalla— ofrece `EVALUAR MI CASO` (navy) y `WHATSAPP` (`#187942`).
 
-### 6.3 Lógica del formulario de calificación (8 preguntas)
-Recoge: (1) Nacionalidad, (2) Año desde que reside en Panamá, (3) Tipo de residencia actual, (4) Tenencia de Cédula E, (5) Tiempo con Cédula E, (6) Salidas de Panamá, (7) Ubicación actual (Panamá o extranjero) y (8) Vínculo familiar con panameños.  
-**Salida:** clasifica *posibles vías y aspectos preliminares a revisar* (residencia, matrimonio, hijos panameños, reciprocidad u otras situaciones migratorias conexas) **sin declarar elegibilidad ni inelegibilidad**, y arma el mensaje completo de WhatsApp incluyendo atribución UTM.
+Textos de CTA unificados en toda la portada: `EVALUAR MI CASO` para el formulario gratuito y `SOLICITAR LA AUDITORÍA US$49` para el servicio profesional.
+
+### 6.3 Lógica del formulario de la portada (5 preguntas)
+Recoge: (1) Nombre, (2) Nacionalidad, (3) Situación migratoria actual, (4) Tiempo de residencia en Panamá y (5) Vínculo familiar con panameños, más un comentario opcional. Muestra una barra de progreso «n de 5 respondidas».  
+**Salida:** abre WhatsApp con el mensaje armado (respuestas + atribución UTM cuando existe) y muestra el panel «Paso 1 completado» con botón para reabrir WhatsApp y enlace a los 4 pasos. **No declara elegibilidad ni inelegibilidad**: la clasificación se hace en la conversación y, si corresponde, en la Auditoría.
 
 ---
 
 ## 7. Forma de Aplicación Práctica (Playbook Operativo)
 
 ### 7.1 Aplicación en el sitio web (mantenimiento y control)
-1. **Edición directa:** `index.html` y `guia.html` son archivos estáticos sin paso de compilación. **Nunca ejecutar** `site_builder.py` ni `pages_content.py`.
+1. **Edición del sitio:** `index.html` y las páginas de apoyo se generan desde `pages_content.py` (contenido) + `site_builder.py` (plantilla) con `python3 site_builder.py`; estilos y comportamiento viven en `styles.css` y `app.js`. No editar `index.html` a mano. `guia.html` es un archivo suelto que se edita directamente.
 2. **Paridad SEO obligatoria:** cualquier cambio en las 12 preguntas de `#preguntas` debe replicarse de forma exacta en el bloque `FAQPage` JSON-LD del `<head>`.
 3. **Indexación:** mantener `index, follow` únicamente en `index.html` y `guia.html`; mantener `noindex, follow` en las 7 páginas de apoyo y `noindex, nofollow` en `formulario-interno.html` y `brandbook.html`.
 4. **Rendimiento:** no agregar fuentes de CDN externas ni scripts bloqueantes; conservar las 3 fuentes `.woff2` embebidas en `index.html`.

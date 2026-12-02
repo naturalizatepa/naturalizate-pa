@@ -176,8 +176,13 @@ def build_page(filename, page):
     canonical = page.get("canonical", SITE if home else SITE + filename)
     canonical_tag = f'<link rel="canonical" href="{canonical}" />' if canonical else ""
     og_url = f'<meta property="og:url" content="{canonical or SITE}" />'
+    # Home pages may override the decorative banner with a conversion hero
+    # (`page["hero"]`); inner pages keep no banner.
+    hero = page.get("hero", HERO) if home else ""
+    body_class = f' class="{page["body_class"]}"' if page.get("body_class") else ""
+    after_footer = f"\n    {page['after_footer']}" if page.get("after_footer") else ""
     main = f'''<main class="shell main-shell{' is-home' if home else ' is-inner'}" id="contenido">
-    {HERO if home else ''}
+    {hero}
     {SEARCH}
     {page['body']}
     </main>'''
@@ -206,16 +211,14 @@ def build_page(filename, page):
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
-    {page.get('page_css', '')}
     <script src="app.js" defer></script>
     {structured_data() if home else page.get('jsonld', '')}
     <title>{title}</title>
   </head>
-  <body data-page="{page['active']}">
+  <body data-page="{page['active']}"{body_class}>
     {header(page['active'])}
     {main}
-    {footer()}
-    {page.get('scripts', '')}
+    {footer()}{after_footer}
   </body>
 </html>
 '''

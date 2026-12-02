@@ -43,21 +43,21 @@ plazos garantizados o resultados que dependen del Estado panameño.
 
 ## 3. Portada y formulario de calificación
 
-La portada (`index.html`) sigue un recorrido de 10 bloques estratégicos para el embudo
-`CONTACTO → CALIFICACIÓN → CONFIANZA → CONVERSIÓN → EVALUACIÓN → CONTRATACIÓN`:
-`#inicio`, `#servicios-inicio`, `#quien-puede`, `#riesgos`, `#auditoria`, `#como-trabajamos`,
-`#abogado`, `#preguntas`, `#contratacion`, `#calificacion` y `#contacto`.
+La portada (`index.html`) está ordenada para convertir: el **formulario va en la parte
+superior** (`#inicio` / `#calificacion`), después explica los **4 pasos** hasta la Auditoría
+(`#como-trabajamos`) y luego desarrolla la confianza y la oferta:
+`#servicios-inicio`, `#despacho`, `#quien-puede`, `#riesgos`, `#auditoria`, `#abogado`,
+`#preguntas`, `#contratacion` y `#contacto`. En móvil, una barra fija inferior ofrece
+«Evaluar mi caso» y «WhatsApp».
 
-El formulario de calificación (`#calificacion`) recoge **8 preguntas clave**:
+El formulario de la portada (`#calificacion`) recoge **5 preguntas clave** más un comentario
+opcional, y abre WhatsApp con el mensaje ya armado:
 
-1. Nacionalidad.
-2. Año desde que reside en Panamá.
-3. Tipo de residencia actual.
-4. ¿Tiene cédula E?
-5. ¿Desde cuándo tiene cédula E?
-6. ¿Ha salido de Panamá durante su residencia?
-7. ¿Actualmente se encuentra en Panamá o en el extranjero?
-8. ¿Tiene vínculo familiar con ciudadanos panameños?
+1. Nombre.
+2. Nacionalidad.
+3. Situación migratoria actual.
+4. Tiempo de residencia en Panamá.
+5. ¿Tiene vínculo familiar con ciudadanos panameños?
 
 Al enviarse, clasifica posibles vías preliminares a revisar (residencia, matrimonio cuando
 corresponda, reciprocidad, hijos panameños cuando aplique u otras situaciones migratorias)
@@ -128,8 +128,9 @@ declárelas en `vercel.json`.
 
 - `variante-dorada.html` y `LEEME-PUBLICAR.md`: retirados del repositorio por corresponder a
   una versión comercial anterior. No recrear.
-- `site_builder.py` y `pages_content.py`: generadores antiguos que sobrescribirían `index.html`
-  con una versión obsoleta; **no ejecutar**.
+- `site_builder.py` y `pages_content.py`: generan `index.html` y las páginas de apoyo a partir
+  del contenido compartido. Editar el contenido allí y ejecutar `python3 -B site_builder.py`;
+  no editar los HTML a mano.
 
 ---
 

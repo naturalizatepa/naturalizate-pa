@@ -1,7 +1,7 @@
 # Análisis del embudo comercial — Naturalízate.pa
 
-**Fecha:** 23 de noviembre de 2026 · **Alcance:** `index.html` (embudo comercial de 6 etapas
-en 10 secciones) y versión móvil · **Versión:** v6 (rediseño estratégico).
+**Fecha:** 2 de diciembre de 2026 · **Alcance:** `index.html` (embudo comercial de 6 etapas
+en 12 secciones) y versión móvil · **Versión:** v7.1 (formulario encima del pliegue, recorrido en 4 pasos, segundo formulario final y CTA unificados).
 
 ---
 
@@ -18,16 +18,18 @@ Posicionamiento central:
 
 | # | Sección (`id`) | Etapa del embudo | Rol comercial |
 |---|---|---|---|
-| 1 | `#inicio` | Contacto | Propuesta de valor + CTAs «EVALUAR MI SITUACIÓN» y «CONOCER EL PROCESO» |
-| 2 | `#servicios-inicio` | Contacto / Calificación | Separación explícita entre **Orientación Inicial Gratuita** y **Auditoría Jurídica de Caso (US$49)** |
-| 3 | `#quien-puede` | Confianza | Marco constitucional (Arts. 10, 12, 13 y 14) y competencias institucionales (SNM, Tribunal Electoral, Órgano Ejecutivo, Gobernación) |
-| 4 | `#riesgos` | Confianza | 5 riesgos frecuentes que justifican revisar el caso antes de presentar una solicitud |
-| 5 | `#auditoria` | Conversión / Evaluación | Oferta núcleo **US$49** — llamada telefónica con el Lic. Alfonso Villarreal, alcances y límite de servicio independiente |
-| 6 | `#como-trabajamos` | Confianza / Evaluación | Metodología clara en 5 pasos |
-| 7 | `#abogado` | Confianza | Autoridad profesional del Lic. Alfonso Villarreal y especialidad en naturalización |
-| 8 | `#preguntas` | Confianza / Conversión | 12 preguntas frecuentes verificadas (sin promesas ni tarifas ocultas) |
-| 9 | `#contratacion` | Contratación | 7 servicios posteriores contratables por separado bajo propuesta escrita si el caso es viable |
-| 10 | `#calificacion` y `#contacto` | Calificación / Conversión | Formulario de 8 preguntas + transferencia estructurada a WhatsApp `+507 6255-7583` |
+| 1 | `#inicio` / `#calificacion` | Contacto / Calificación | **Héroe con el formulario encima del pliegue**: titular-pregunta, 4 promesas de beneficio, ficha del abogado y tarjeta-formulario (5 preguntas) → «Enviar por WhatsApp» |
+| 2 | `#como-trabajamos` | Calificación / Evaluación | **4 pasos** después del formulario: WhatsApp → coordinar Auditoría US$49 → llamada con el Lic. Villarreal → resultado y propuesta escrita |
+| 3 | `#servicios-inicio` | Contacto / Calificación | Separación explícita entre **Orientación Inicial Gratuita** y **Auditoría Jurídica de Caso (US$49)** |
+| 4 | `#despacho` | Confianza | Presentación breve del despacho |
+| 5 | `#quien-puede` | Confianza | Marco constitucional (Arts. 10, 12, 13 y 14) y competencias institucionales (SNM, Tribunal Electoral, Órgano Ejecutivo, Gobernación) |
+| 6 | `#riesgos` | Confianza | 5 riesgos frecuentes que justifican revisar el caso antes de presentar una solicitud |
+| 7 | `#auditoria` | Conversión / Evaluación | Oferta núcleo **US$49** — llamada telefónica con el Lic. Alfonso Villarreal, alcances y límite de servicio independiente |
+| 8 | `#abogado` | Confianza | Autoridad profesional del Lic. Alfonso Villarreal y especialidad en naturalización |
+| 9 | `#preguntas` | Confianza / Conversión | 12 preguntas frecuentes verificadas (sin promesas ni tarifas ocultas) |
+| 10 | `#contratacion` | Contratación | 7 servicios posteriores contratables por separado bajo propuesta escrita si el caso es viable |
+| 11 | `#evaluar` | Conversión | **Segundo formulario** al final para quien leyó toda la página |
+| 12 | `#contacto` + barra fija | Conversión | Cierre con WhatsApp y Auditoría US$49; barra fija «Evaluar mi caso» / «WhatsApp» cuando ningún formulario está en pantalla |
 
 ---
 
@@ -52,19 +54,17 @@ Posicionamiento central:
 
 ---
 
-## 3. Formulario de calificación preliminar (`#calificacion`)
+## 3. Formulario de la portada (`#calificacion`)
 
-- **8 preguntas obligatorias de contexto**: nacionalidad, año de residencia en Panamá, tipo
-  de residencia actual, tenencia de Cédula E, fecha de Cédula E, salidas de Panamá, ubicación
-  actual (Panamá o extranjero) y vínculo familiar con panameños.
-- **Regla jurídica clave:** nunca declara elegibilidad ni inelegibilidad automática; clasifica
-  posibles vías a revisar (residencia, matrimonio cuando corresponda, reciprocidad, hijos
-  panameños cuando aplique u otras situaciones migratorias) y deriva a WhatsApp con el mensaje
-  estructurado.
-- **Mensaje post-envío:** *«Gracias por compartir su información. Sus respuestas nos
-  permitirán conocer mejor su situación y determinar qué aspectos deben revisarse antes de
-  recomendarle un procedimiento.»* + botón **«ENVIAR MI INFORMACIÓN POR WHATSAPP»**.
-
+- **5 preguntas obligatorias + comentario opcional**: nombre, nacionalidad, situación
+  migratoria actual, tiempo de residencia en Panamá y vínculo familiar con panameños.
+  Vive en la primera pantalla (tarjeta blanca sobre el héroe); en móvil una barra fija
+  inferior conduce a él desde cualquier punto de la página.
+- **Regla jurídica clave:** nunca declara elegibilidad ni inelegibilidad automática; la
+  clasificación se hace en la conversación de WhatsApp y, si corresponde, en la auditoría.
+- **Mensaje post-envío:** panel **«Paso 1 completado · revise y envíe el mensaje»** con
+  botón para reabrir WhatsApp (por si el navegador bloqueó la pestaña) y enlace a los 4
+  pasos siguientes. Botón de envío: **«ENVIAR POR WHATSAPP»**.
 ---
 
 ## 4. Medición del embudo (`window.dataLayer` y `window.NaturalizateFunnel`)

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D1B2A">
+<title>Propuesta · Portada rediseñada (Etapas 4–6) — Naturalízate.pa</title>
+<!--
+  PROPUESTA · ETAPAS 4–6 — REDISEÑO DE LA PORTADA. No está conectada al sitio ni a styles.css/app.js.
+  Responde a las seis preguntas del visitante en 8 secciones (antes 15). Todo el contenido proviene del sitio actual;
+  los datos no verificables están marcados [pendiente]. El formulario funciona en esta maqueta (abre WhatsApp con el mensaje).
+  Etapa 5: cabecera de un botón, microcopy de datos, texto neutro de pago y de respuesta. Etapa 6: sin iconos repetidos, sin píldoras, sombra rebajada, escala 16/15, text-wrap.
+-->
+<style>
+  @font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); }
+
+  :root {
+    --navy-deep:#060F17; --navy:#0D1B2A; --navy-mid:#1B3A57; --gold:#C5A572; --gold-hover:#D4B788; --gold-text:#7A5E31; --gold-soft:#F8F4EC;
+    --white:#FFFFFF; --gray-50:#F8F9FA; --gray-100:#F1F3F5; --gray-200:#E9ECEF; --gray-300:#DEE2E6; --slate:#5C6772; --ink:#212529; --on-navy:#C6D1DB;
+    --ok:#1E6B4A; --ok-bg:#EDF3EF; --no:#8A3D3B; --no-bg:#F7ECEC; --wa:#187942; --wa-hover:#136235;
+    --serif:"Playfair Display", Georgia, serif; --sans:Inter, -apple-system, "Segoe UI", Arial, sans-serif;
+    --r-card:12px; --r-field:8px; --r-btn:4px; --shadow:0 8px 24px rgba(13,27,42,.08);
+    --shell:1180px; --pad:96px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; animation:none !important; } }
+  body { margin:0; color:var(--ink); background:var(--white); font:400 16px/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
+  img { max-width:100%; display:block; }
+  a { color:var(--navy-mid); }
+  h1,h2,h3 { letter-spacing:-.01em; text-wrap:balance; }
+  p, li { text-wrap:pretty; }
+  .shell { width:min(100% - 48px, var(--shell)); margin-inline:auto; }
+  .eyebrow { display:inline-block; margin:0 0 10px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .eyebrow.on-dark { color:var(--gold); }
+  .h2 { margin:0 0 14px; color:var(--navy); font:500 clamp(26px, 2.2vw, 32px)/1.2 var(--serif); max-width:22ch; }
+  .h3 { margin:0 0 8px; color:var(--navy); font:500 20px/1.3 var(--serif); }
+  .lead { margin:0 0 22px; color:var(--slate); font-size:18px; line-height:1.6; max-width:58ch; }
+  .small { font-size:14px; color:var(--slate); line-height:1.55; }
+  .legal { font-size:12.5px; line-height:1.5; color:var(--slate); }
+  .pend { display:inline-block; padding:0 6px; border:1px dashed var(--gold); border-radius:4px; color:var(--gold-text); font-size:11.5px; font-weight:700; letter-spacing:.04em; vertical-align:middle; }
+  section { padding:var(--pad) 0; }
+  section.gray { background:var(--gray-50); }
+  section.navy { background:var(--navy); color:#fff; }
+  section.navy .h2, section.navy .h3 { color:#fff; } section.navy .lead, section.navy .small, section.navy .legal { color:var(--on-navy); }
+
+  /* ---- botones ---- */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:10px 22px; border:1px solid var(--navy); border-radius:var(--r-btn); background:var(--navy); color:#fff; text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:background .18s ease, transform .18s ease; }
+  .btn:hover { background:var(--navy-mid); transform:translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, .menu-toggle:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .btn.gold { border-color:var(--gold); background:var(--gold); color:var(--navy-deep); } .btn.gold:hover { background:var(--gold-hover); border-color:var(--gold-hover); }
+  .btn.outline { background:transparent; color:var(--navy); } .btn.outline:hover { background:var(--gray-50); }
+  .btn.outline-light { border-color:rgba(255,255,255,.5); background:transparent; color:#fff; } .btn.outline-light:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+  .btn.wa { border-color:var(--wa); background:var(--wa); } .btn.wa:hover { background:var(--wa-hover); border-color:var(--wa-hover); }
+  .btn.block { width:100%; }
+  .btn.sm { min-height:40px; padding:8px 16px; font-size:12px; }
+  .textlink { color:var(--navy-mid); font-weight:700; font-size:14px; text-underline-offset:3px; }
+  .textlink.on-dark { color:var(--gold-hover); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+
+  /* ---- aviso de propuesta ---- */
+  .aviso { background:var(--gold-soft); border-bottom:1px solid var(--gold); color:var(--gold-text); font-size:12.5px; font-weight:700; letter-spacing:.02em; }
+  .aviso .shell { display:flex; flex-wrap:wrap; gap:4px 18px; padding:8px 0; }
+
+  /* ---- cabecera ---- */
+  .hd { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--gray-200); }
+  .hd .shell { display:flex; align-items:center; justify-content:space-between; gap:24px; height:68px; }
+  .hd .logo { display:block; width:184px; height:auto; }
+  .hd nav { display:flex; gap:28px; } .hd nav a { color:var(--navy); text-decoration:none; font-size:14px; font-weight:600; padding:6px 0; border-bottom:2px solid transparent; } .hd nav a:hover { border-bottom-color:var(--gold); }
+  .hd .cta { display:flex; align-items:center; gap:12px; }
+  .menu-toggle { display:none; width:44px; height:44px; align-items:center; justify-content:center; flex-direction:column; gap:5px; padding:0; border:0; background:transparent; cursor:pointer; }
+  .menu-toggle span { display:block; width:22px; height:2px; background:var(--navy); }
+  .m-nav { display:none; border-top:1px solid var(--gray-200); background:#fff; } .m-nav a { display:block; padding:14px 24px; color:var(--navy); text-decoration:none; font-weight:600; border-bottom:1px solid var(--gray-100); }
+  .m-nav.open { display:block; }
+
+  /* ---- héroe ---- */
+  .hero { background:var(--navy); color:#fff; padding:72px 0 var(--pad); }
+  .hero .grid { display:grid; grid-template-columns:7fr 5fr; gap:56px; align-items:start; }
+  .hero .h1 { margin:0 0 18px; color:#fff; font:500 clamp(32px, 3.4vw, 44px)/1.15 var(--serif); max-width:22ch; }
+  .hero .h1 em { font-style:italic; color:var(--gold-hover); }
+  .hero .lead { color:var(--on-navy); max-width:52ch; }
+  .points { list-style:none; margin:0 0 26px; padding:0; }
+  .points li { position:relative; padding:6px 0 6px 22px; color:#E6ECF1; font-size:16px; line-height:1.55; }
+  .points li::before { content:""; position:absolute; left:0; top:16px; width:7px; height:7px; background:var(--gold); }
+  .trust { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+  .trust img { width:56px; height:56px; border-radius:50%; object-fit:cover; object-position:center 28%; border:2px solid var(--gold); }
+  .trust p { margin:0; color:var(--on-navy); font-size:14px; line-height:1.5; } .trust strong { color:#fff; }
+  .card { background:#fff; color:var(--ink); border:1px solid var(--gray-200); border-radius:var(--r-card); padding:28px; box-shadow:var(--shadow); }
+  .card .step { margin:0 0 6px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .card h2 { margin:0 0 4px; color:var(--navy); font:500 26px/1.2 var(--serif); }
+  .card .intro { margin:0 0 18px; color:var(--slate); font-size:14px; }
+  .field label { display:block; margin-bottom:6px; font-size:14px; font-weight:700; color:var(--ink); }
+  .field label small { color:var(--slate); font-weight:400; }
+  .field input, .field select, .field textarea { width:100%; min-height:48px; padding:10px 12px; border:1px solid var(--gray-300); border-radius:var(--r-field); background:#fff; color:var(--ink); font:400 16px/1.4 var(--sans); }
+  .field select { appearance:none; background-image:linear-gradient(45deg, transparent 50%, var(--navy) 50%), linear-gradient(135deg, var(--navy) 50%, transparent 50%); background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size:5px 5px; background-repeat:no-repeat; padding-right:36px; }
+  .field textarea { min-height:64px; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--navy-mid); outline-offset:1px; border-color:var(--navy-mid); }
+  .field.invalid input, .field.invalid select { border-color:var(--no); background:var(--no-bg); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; } .span2 { grid-column:1 / -1; } .field { margin:0; }
+  .progress { margin:18px 0 12px; } .progress span { display:block; margin-bottom:6px; color:var(--slate); font-size:13px; font-weight:600; }
+  .track { height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden; } .track i { display:block; height:100%; width:0; background:var(--wa); transition:width .25s ease; }
+  .card .note { margin:10px 0 0; font-size:12.5px; color:var(--slate); line-height:1.5; }
+  .success { margin-top:14px; padding:16px 18px; border-radius:var(--r-field); background:var(--ok-bg); color:var(--ok); border:1px solid #CFE3D6; }
+  .success strong { display:block; margin-bottom:4px; color:var(--ok); } .success p { margin:0 0 10px; font-size:14px; color:var(--ink); }
+  .success[hidden] { display:none; }
+
+  /* ---- pasos ---- */
+  .steps { list-style:none; margin:0; padding:0; }
+  .steps li { display:grid; grid-template-columns:88px minmax(0,1fr) 200px; gap:28px; align-items:start; padding:26px 0; border-top:1px solid var(--gray-200); }
+  .steps li:first-child { border-top:0; padding-top:6px; }
+  .steps .num { font:500 44px/1 var(--serif); color:var(--gold-text); }
+  .steps p { margin:6px 0 0; color:var(--slate); max-width:62ch; }
+  .tag { display:block; justify-self:start; padding-top:8px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .tag.gold { color:var(--navy); }
+  .after { margin-top:22px; padding:18px 22px; border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:0 var(--r-field) var(--r-field) 0; color:var(--navy); font-size:15px; line-height:1.6; max-width:78ch; }
+
+  /* ---- vías ---- */
+  .cols3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; }
+  .via { padding-top:18px; border-top:2px solid var(--navy); }
+  .via .k { margin:0 0 8px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .via h3 { margin:0 0 10px; color:var(--navy); font:500 22px/1.25 var(--serif); }
+  .via p { margin:0 0 8px; color:var(--slate); font-size:15px; }
+  .via .req { color:var(--navy); font-weight:600; }
+
+  /* ---- riesgos ---- */
+  .risks { display:grid; grid-template-columns:1fr 1fr; gap:28px 48px; margin-top:8px; }
+  .risk { padding-top:16px; border-top:1px solid var(--gray-200); }
+  .risk h3 { margin:0 0 6px; color:var(--navy); font:500 18px/1.35 var(--serif); }
+  .risk p { margin:0; color:var(--slate); font-size:15px; }
+  .risks-cta { margin-top:36px; padding-top:24px; border-top:1px solid var(--gray-200); display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; }
+  .price-line { color:var(--navy); font:500 22px/1.3 var(--serif); } .price-line em { color:var(--gold-text); }
+
+  /* ---- dos puertas ---- */
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .door { border:1px solid var(--gray-300); border-radius:var(--r-card); padding:28px; background:#fff; display:flex; flex-direction:column; }
+  .door.b { background:var(--gold-soft); border-color:var(--gold); }
+  .door .k { margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); } .door.b .k { color:var(--gold-text); }
+  .door h3 { margin:0 0 6px; color:var(--navy); font:500 26px/1.2 var(--serif); }
+  .door .price { margin:0 0 12px; color:var(--navy); font:500 40px/1 var(--serif); } .door .price small { display:block; margin-top:6px; color:var(--slate); font:400 14px/1.5 var(--sans); }
+  .door .desc { margin:0 0 16px; color:var(--slate); font-size:15px; }
+  .door ul { margin:0 0 14px; padding-left:18px; font-size:15px; color:var(--ink); line-height:1.6; } .door li { margin:4px 0; }
+  .door ul.no { list-style:none; padding-left:0; color:var(--slate); font-size:14px; } .door ul.no li { padding-left:20px; position:relative; } .door ul.no li::before { content:"—"; position:absolute; left:0; color:var(--no); }
+  .door ul.lbl { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--slate); list-style:none; padding:0; margin:14px 0 6px; }
+  .door .foot { margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .door .fine { margin:10px 0 0; font-size:12.5px; color:var(--slate); line-height:1.5; }
+
+  /* ---- abogado ---- */
+  .auth { display:grid; grid-template-columns:4fr 8fr; gap:56px; align-items:start; }
+  .auth figure { margin:0; }
+  .auth figure img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 25%; border-radius:var(--r-card); }
+  .auth figcaption { margin-top:8px; font-size:12.5px; color:var(--slate); }
+  .verify { list-style:none; margin:18px 0 22px; padding:0; }
+  .verify li { padding:12px 0; border-top:1px solid var(--gray-200); font-size:15px; color:var(--ink); }
+  .verify li:first-child { border-top:0; }
+  .verify b { color:var(--navy); }
+  .quote { margin:0 0 22px; padding:16px 22px; border-left:3px solid var(--gold); background:var(--gold-soft); color:var(--navy); font:italic 20px/1.5 var(--serif); border-radius:0 var(--r-field) var(--r-field) 0; }
+  .contactline { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 22px; font-size:14px; color:var(--slate); }
+  .contactline span { display:inline-flex; align-items:center; gap:8px; } .contactline svg { color:var(--navy-mid); flex:none; }
+
+  /* ---- faq ---- */
+  .faq { border-top:1px solid var(--gray-300); }
+  .faq details { border-bottom:1px solid var(--gray-300); }
+  .faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:20px; align-items:baseline; padding:18px 0; color:var(--navy); font:500 18px/1.35 var(--serif); }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; flex:none; color:var(--gold-text); font:400 26px/1 var(--sans); }
+  .faq details[open] summary::after { content:"–"; }
+  .faq .a { padding:0 0 20px; color:var(--slate); font-size:15px; max-width:70ch; }
+  .faq .a p { margin:0 0 8px; }
+
+  /* ---- cierre ---- */
+  .closing .h2 { color:#fff; max-width:20ch; }
+  .closing .lead { color:var(--on-navy); }
+  .closing .grid { display:grid; grid-template-columns:7fr 5fr; gap:56px; align-items:start; }
+  .closing .contacts { display:grid; gap:14px; padding-top:8px; }
+  .closing .contacts div { display:grid; grid-template-columns:24px 1fr; gap:12px; color:#E6ECF1; font-size:15px; padding:12px 0; border-top:1px solid rgba(255,255,255,.12); }
+  .closing .contacts div:first-child { border-top:0; }
+  .closing .contacts svg { color:var(--gold); margin-top:4px; } .closing .contacts small { display:block; color:var(--on-navy); font-size:12.5px; }
+  .closing a { color:#fff; }
+
+  /* ---- pie ---- */
+  footer { background:var(--navy-deep); color:var(--on-navy); padding:56px 0 28px; font-size:14px; }
+  footer .top { display:grid; grid-template-columns:5fr 7fr; gap:40px; padding-bottom:36px; }
+  footer .brand { display:flex; gap:16px; align-items:flex-start; } footer .brand img { width:56px; height:auto; }
+  footer .brand strong { display:block; color:#fff; font:500 22px/1.2 var(--serif); } footer .brand strong span { color:var(--gold); }
+  footer .brand small { display:block; margin-top:6px; color:var(--on-navy); font-size:13px; line-height:1.5; }
+  footer .brand .esl { margin-top:10px; font:italic 500 14px/1.4 var(--serif); color:var(--gold); }
+  footer .cols { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  footer .cols b { display:block; margin-bottom:10px; color:#fff; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+  footer .cols a, footer .cols span { display:block; padding:3px 0; color:var(--on-navy); text-decoration:none; } footer .cols a:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  footer .bottom { padding-top:20px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; font-size:12.5px; }
+
+  /* ---- barra fija (móvil) ---- */
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; gap:10px; padding:10px 14px; background:#fff; border-top:1px solid var(--gray-200); box-shadow:0 -6px 20px rgba(13,27,42,.10); }
+  .bar .btn { flex:1; }
+  body.bar-ready .bar.show { display:flex; }
+  @media (max-width: 860px) { body.bar-ready .bar { display:flex; } body.bar-hidden .bar { display:none; } }
+
+  @media (max-width: 960px) {
+    :root { --pad:64px; }
+    .hd nav { display:none; } .menu-toggle { display:flex; } .hd .cta .btn.outline { display:none; }
+    .hero .grid, .closing .grid, .auth { grid-template-columns:1fr; gap:32px; }
+    .hero { padding:48px 0 var(--pad); }
+    .hero .copy { display:flex; flex-direction:column; } .hero .after-form { order:5; }
+    .steps li { grid-template-columns:64px minmax(0,1fr); } .steps .tag { grid-column:2; }
+    .cols3, .risks, .doors { grid-template-columns:1fr; }
+    footer .top { grid-template-columns:1fr; } footer .cols { grid-template-columns:1fr 1fr; }
+    .auth figure { max-width:360px; }
+  }
+  @media (max-width: 560px) {
+    .shell { width:min(100% - 36px, var(--shell)); }
+    .grid2 { grid-template-columns:1fr; }
+    .card { padding:22px 18px; }
+    .hd .logo { width:150px; }
+    footer .cols { grid-template-columns:1fr; }
+    section { padding:56px 0; }
+    body.bar-ready { padding-bottom:70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><div class="shell"><span>Propuesta · Etapas 4–6 — portada rediseñada</span><span>No aplicada al sitio</span><span>8 secciones · un formulario · 4 pasos · Etapas 5 y 6 aplicadas</span><span>noindex</span></div></div>
+
+<!-- ============ CABECERA ============ -->
+<header class="hd">
+  <div class="shell">
+    <a href="#evaluar" aria-label="Naturalízate.pa, inicio"><img class="logo" src="marca/svg/logotipo-compacto-claro.svg" width="944" height="136" alt="Naturalízate.pa"></a>
+    <nav aria-label="Principal">
+      <a href="#pasos">Cómo funciona</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#abogado">El abogado</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <div class="cta">
+      <a class="btn" href="#evaluar">Evaluar mi caso</a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="m-nav" id="mnav" aria-label="Principal (móvil)">
+    <a href="#pasos">Cómo funciona</a><a href="#servicios">Servicios</a><a href="#abogado">El abogado</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 1 · HÉROE + FORMULARIO (¿cómo empiezo?) ============ -->
+<section class="hero" id="evaluar" aria-labelledby="h1">
+  <div class="shell grid">
+    <div class="copy">
+      <span class="eyebrow on-dark">Naturalización panameña · Orientación inicial gratuita</span>
+      <h1 class="h1" id="h1">¿Puede solicitar la nacionalidad panameña? <em>Descúbralo con una evaluación jurídica seria</em>.</h1>
+      <p class="lead">Complete el formulario en un minuto y envíelo por WhatsApp. Recibirá una orientación inicial gratuita para saber si su caso puede avanzar a la Auditoría Jurídica de Caso (US$49) con el Lic. Alfonso Villarreal.</p>
+      <div class="after-form">
+        <ul class="points">
+          <li>Sabrá si su caso puede avanzar antes de invertir tiempo y dinero en un trámite. Si no procede, se lo diremos con sustento jurídico.</li>
+          <li>Orientación inicial gratuita y sin compromiso, directamente por WhatsApp con el despacho.</li>
+          <li>Atención a distancia, desde Panamá o desde el extranjero. Sin promesas de aprobación.</li>
+        </ul>
+        <div class="trust">
+          <img src="assets/foto-alfonso-villarreal.jpg" alt="" width="56" height="56">
+          <p><strong>Lic. Alfonso Villarreal</strong> · Abogado idóneo en Panamá<br>Scotia Plaza, Piso 7 · Ciudad de Panamá</p>
+        </div>
+        <div class="actions">
+          <a class="textlink on-dark" href="https://wa.me/50762557583?text=Hola%2C%20quisiera%20solicitar%20la%20Auditor%C3%ADa%20Jur%C3%ADdica%20de%20Caso%20(US%2449)%20con%20el%20Lic.%20Alfonso%20Villarreal.">¿Ya decidió evaluarse? Solicite la Auditoría US$49 →</a>
+          <a class="textlink on-dark" href="#pasos">Ver cómo funciona en 4 pasos</a>
+        </div>
+        <p class="legal" style="margin-top:26px">Saber antes de empezar.</p>
+      </div>
+    </div>
+
+    <form class="card" id="form" data-qual-form novalidate aria-labelledby="form-t">
+      <p class="step">Paso 1 de 4 · Formulario breve</p>
+      <h2 id="form-t">Evalúe su situación</h2>
+      <p class="intro">Responda 5 preguntas breves; toma aproximadamente un minuto. No le pedimos correo ni teléfono: el contacto es por WhatsApp.</p>
+      <div class="grid2">
+        <p class="field span2"><label for="nombre">1. Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Su nombre" required data-qual-field></p>
+        <p class="field span2"><label for="nacionalidad">2. Nacionalidad</label>
+          <select id="nacionalidad" name="Nacionalidad" required data-qual-field>
+            <option value="">Seleccione</option><option>Alemania</option><option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Canadá</option><option>Chile</option><option>China</option><option>Colombia</option><option>Costa Rica</option><option>Cuba</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Estados Unidos</option><option>Francia</option><option>Guatemala</option><option>Haití</option><option>Honduras</option><option>India</option><option>Italia</option><option>México</option><option>Nicaragua</option><option>Paraguay</option><option>Perú</option><option>Portugal</option><option>Reino Unido</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otra nacionalidad</option>
+          </select></p>
+        <p class="field"><label for="situacion">3. Situación migratoria actual</label>
+          <select id="situacion" name="Situación migratoria" required data-qual-field>
+            <option value="">Seleccione</option><option>Cédula E · residencia permanente</option><option>Residencia permanente (cédula E en trámite)</option><option>Residencia provisional</option><option>Estatus irregular o en regularización</option><option>Aún no resido en Panamá</option>
+          </select></p>
+        <p class="field"><label for="residencia">4. Tiempo de residencia en Panamá</label>
+          <select id="residencia" name="Tiempo de residencia" required data-qual-field>
+            <option value="">Seleccione</option><option>Más de 5 años</option><option>Entre 3 y 5 años</option><option>Entre 1 y 3 años</option><option>Menos de 1 año</option><option>Aún no resido en Panamá</option>
+          </select></p>
+        <p class="field span2"><label for="vinculo">5. Vínculo familiar con panameños</label>
+          <select id="vinculo" name="Vínculo familiar" required data-qual-field>
+            <option value="">Seleccione</option><option>Cónyuge panameño(a)</option><option>Hijos nacidos en Panamá</option><option>Otro familiar panameño</option><option>Sin vínculo familiar</option>
+          </select></p>
+        <p class="field span2"><label for="comentario">Cuéntenos brevemente su situación <small>(opcional)</small></label><textarea id="comentario" name="Comentario" maxlength="400" placeholder="Por ejemplo: resido en Panamá desde 2018 con cédula E; tengo dos hijos nacidos aquí."></textarea></p>
+      </div>
+      <div class="progress"><span data-qual-count>0 de 5 respondidas</span><div class="track"><i data-qual-fill></i></div></div>
+      <button class="btn wa block" type="submit">Enviar por WhatsApp</button>
+      <p class="note">Al enviar se abre WhatsApp con su mensaje listo para que lo revise y lo envíe al +507 6255-7583. No guardamos sus datos ni enviamos spam.</p>
+      <div class="success" data-qual-success hidden tabindex="-1">
+        <strong>Paso 1 completado · revise y envíe el mensaje</strong>
+        <p>Se abrió WhatsApp con sus respuestas. Pulse Enviar en WhatsApp para que recibamos su caso y podamos darle la orientación inicial gratuita. Le responde el despacho por este mismo medio; no es un chat automatizado.</p>
+        <a class="btn sm" data-qual-reopen href="https://wa.me/50762557583">Abrir WhatsApp de nuevo</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 2 · CÓMO FUNCIONA (¿cómo funciona? ¿cómo empiezo?) ============ -->
+<section id="pasos" aria-labelledby="pasos-t">
+  <div class="shell">
+    <span class="eyebrow">Cómo funciona</span>
+    <h2 class="h2" id="pasos-t">Cuatro pasos claros hasta la evaluación de su caso</h2>
+    <p class="lead">Sin llamadas en frío ni formularios interminables: usted controla cada paso desde WhatsApp y conoce el alcance y el costo antes de comprometerse.</p>
+    <ol class="steps">
+      <li><span class="num">01</span><div><h3 class="h3">Envíe su caso por WhatsApp</h3><p>Complete el formulario breve y envíe el mensaje que se abre en WhatsApp. Recibirá una orientación inicial gratuita para clasificar su situación.</p></div><span class="tag">Gratuito</span></li>
+      <li><span class="num">02</span><div><h3 class="h3">Coordine su Auditoría · US$49</h3><p>Si corresponde avanzar, le indicamos por WhatsApp la forma de pago y cómo reservar la llamada: honorario único de US$49, comprobante de pago, su nombre completo y su disponibilidad de día y horario.</p></div><span class="tag gold">Honorario único US$49</span></li>
+      <li><span class="num">03</span><div><h3 class="h3">Llamada con el Lic. Alfonso Villarreal</h3><p>Se agenda la llamada telefónica. Antes, comparta los documentos que tenga a mano para aprovechar al máximo la evaluación de su situación migratoria, riesgos y alternativas jurídicas.</p></div><span class="tag gold">Auditoría Jurídica de Caso</span></li>
+      <li><span class="num">04</span><div><h3 class="h3">Resultado y propuesta por escrito</h3><p>Si su caso es viable, recibirá una propuesta de honorarios independiente con alcance, etapas y forma de pago. Si existen obstáculos, le explicamos qué conviene regularizar antes de presentar.</p></div><span class="tag">Usted decide si contrata</span></li>
+    </ol>
+    <p class="after"><b>Si su caso es viable, la propuesta por escrito puede incluir:</b> preparación documental · poderes y memoriales · presentación mediante abogado ante el Tribunal Electoral · seguimiento del expediente · atención de requerimientos · orientación para el examen de naturalización. Cada servicio se cotiza por escrito antes de iniciar; nada se presume incluido.</p>
+    <div class="actions" style="margin-top:28px"><a class="btn" href="#evaluar">Evaluar mi caso</a><a class="textlink" href="#servicios">Ver qué incluye cada servicio</a></div>
+  </div>
+</section>
+
+<!-- ============ 3 · QUIÉN PUEDE SOLICITARLA (¿qué problema legal?) ============ -->
+<section id="vias" class="gray" aria-labelledby="vias-t">
+  <div class="shell">
+    <span class="eyebrow">¿Quién puede solicitarla?</span>
+    <h2 class="h2" id="vias-t">Tres vías en el artículo 10 de la Constitución</h2>
+    <p class="lead">La vía que corresponde depende de su historial migratorio y de su nacionalidad. Esto es una orientación general, no un dictamen sobre su caso.</p>
+    <div class="cols3">
+      <div class="via"><p class="k">01 · Residencia</p><h3>Cinco años consecutivos de residencia</h3><p class="req">Art. 10, ordinal 1.º</p><p>Extranjeros mayores de edad con cinco (5) años consecutivos de residencia en Panamá que declaren su voluntad de naturalizarse, renuncien expresamente a su nacionalidad de origen y comprueben el dominio del español y conocimientos básicos de geografía, historia y organización política panameñas.</p></div>
+      <div class="via"><p class="k">02 · Vínculo familiar</p><h3>Tres años consecutivos con cónyuge o hijos panameños</h3><p class="req">Art. 10, ordinal 2.º</p><p>Extranjeros con tres (3) años consecutivos de residencia que tengan cónyuge de nacionalidad panameña o hijos nacidos en Panamá de padre o madre panameños, cumpliendo la declaración y comprobaciones exigidas.</p></div>
+      <div class="via"><p class="k">03 · Reciprocidad</p><h3>España y Latinoamérica</h3><p class="req">Art. 10, ordinal 3.º</p><p>Nacionales por nacimiento de España o de un Estado latinoamericano que llenen los mismos requisitos que en su país de origen se exigen a los panameños. Su aplicación concreta debe comprobarse jurídicamente caso por caso.</p></div>
+    </div>
+    <p class="small" style="margin:28px 0 26px;max-width:78ch">El artículo 12 de la Constitución dispone las causales por las que el Estado puede negar una solicitud. Cada situación debe verificarse frente a la legislación y los criterios administrativos vigentes.</p>
+    <div class="actions"><a class="btn" href="#evaluar">Evaluar mi caso</a><a class="textlink" href="vias.html">Ver las vías en detalle ↗</a></div>
+  </div>
+</section>
+
+<!-- ============ 4 · POR QUÉ REVISAR ANTES (qué problemas resuelve) ============ -->
+<section id="riesgos" aria-labelledby="riesgos-t">
+  <div class="shell">
+    <span class="eyebrow">Por qué revisar antes de presentar</span>
+    <h2 class="h2" id="riesgos-t">Saber si su caso procede cuesta US$49. Presentar sin saberlo, mucho más.</h2>
+    <p class="lead">Un expediente presentado sin evaluación jurídica previa puede exponerse a requerimientos evitables, retrasos prolongados o una negativa por aspectos que debieron verificarse antes.</p>
+    <div class="risks">
+      <div class="risk"><h3>Una cédula E antigua no garantiza que se cumplan todos los requisitos.</h3><p>Acredita su condición de residente permanente, pero no sustituye la verificación integral de residencia consecutiva, arraigo, conducta, solvencia y cumplimiento documental.</p></div>
+      <div class="risk"><h3>Los cambios de categoría migratoria pueden ser relevantes.</h3><p>El historial de permisos provisionales, cambios de subcategoría o resoluciones migratorias incide en la fecha desde la cual corresponde computar la residencia.</p></div>
+      <div class="risk"><h3>Las ausencias del país deben analizarse según su caso.</h3><p>Las entradas y salidas durante el período de residencia se revisan frente a su historial migratorio para evaluar su impacto antes de presentar.</p></div>
+      <div class="risk"><h3>Los antecedentes documentales pueden revelar obstáculos previos.</h3><p>Discrepancias en registros civiles, nombres, fechas, pruebas de solvencia o estatus migratorio deben identificarse antes de comprometer tiempo y honorarios en un expediente formal.</p></div>
+    </div>
+    <div class="risks-cta">
+      <p class="price-line">Auditoría Jurídica de Caso · <em>US$49</em>, honorario único</p>
+      <div class="actions"><a class="btn gold" href="https://wa.me/50762557583?text=Hola%2C%20quisiera%20solicitar%20la%20Auditor%C3%ADa%20Jur%C3%ADdica%20de%20Caso%20(US%2449)%20con%20el%20Lic.%20Alfonso%20Villarreal.">Solicitar la Auditoría US$49</a><a class="textlink" href="#evaluar">Prefiero la orientación gratuita</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · DOS PUERTAS (servicios diferenciados) ============ -->
+<section id="servicios" class="gray" aria-labelledby="servicios-t">
+  <div class="shell">
+    <span class="eyebrow">Servicios</span>
+    <h2 class="h2" id="servicios-t">Dos puertas de entrada: gratuita para clasificar, US$49 para evaluar</h2>
+    <p class="lead">Sepa exactamente qué recibe sin costo y qué comprende la evaluación jurídica profesional, antes de decidir.</p>
+    <div class="doors">
+      <div class="door a">
+        <p class="k">Puerta A · Sin costo</p>
+        <h3>Orientación inicial gratuita</h3>
+        <p class="price">Gratuita<small>Contacto breve para clasificar su situación y determinar si corresponde avanzar a una evaluación jurídica.</small></p>
+        <ul class="lbl"><li>Incluye</li></ul>
+        <ul><li>Identificación de su nacionalidad y de su necesidad.</li><li>Conocimiento general de su situación migratoria.</li><li>Preguntas preliminares para clasificar el caso.</li><li>Orientación sobre el siguiente paso.</li></ul>
+        <ul class="lbl"><li>No incluye</li></ul>
+        <ul class="no"><li>Dictamen jurídico ni análisis exhaustivo.</li><li>Determinación definitiva de elegibilidad.</li><li>Elaboración de documentos legales.</li></ul>
+        <div class="foot"><a class="btn outline" href="#evaluar">Evaluar mi caso</a></div>
+      </div>
+      <div class="door b">
+        <p class="k">Puerta B · Servicio profesional</p>
+        <h3>Auditoría Jurídica de Caso</h3>
+        <p class="price">US$49<small>Llamada telefónica con el Lic. Alfonso Villarreal. Evaluación profesional individualizada para identificar alternativas jurídicas, riesgos y requisitos antes de iniciar un trámite.</small></p>
+        <ul class="lbl"><li>Incluye</li></ul>
+        <ul><li>Análisis de los antecedentes del caso y de su situación migratoria.</li><li>Revisión de la documentación pertinente.</li><li>Identificación de riesgos y posibles obstáculos.</li><li>Determinación de alternativas jurídicas y explicación de los siguientes pasos.</li></ul>
+        <ul class="lbl"><li>No incluye</li></ul>
+        <ul class="no"><li>Representación legal, presentación de solicitudes ni gestiones posteriores: se cotizan mediante una propuesta independiente por escrito.</li></ul>
+        <div class="foot"><a class="btn gold" href="https://wa.me/50762557583?text=Hola%2C%20quisiera%20solicitar%20la%20Auditor%C3%ADa%20Jur%C3%ADdica%20de%20Caso%20(US%2449)%20con%20el%20Lic.%20Alfonso%20Villarreal.">Solicitar la Auditoría US$49</a><a class="textlink" href="#evaluar">Prefiero empezar gratis</a></div>
+        <p class="fine">Honorarios y alcance completos, en <a href="honorarios.html">honorarios</a>. La forma de pago se la indicamos por WhatsApp al confirmar la auditoría.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · QUIÉN LE ATIENDE (¿quién está detrás? ¿por qué confiar? ¿qué le diferencia?) ============ -->
+<section id="abogado" aria-labelledby="abogado-t">
+  <div class="shell auth">
+    <figure>
+      <img src="assets/foto-alfonso-villarreal.jpg" alt="Lic. Alfonso Villarreal" width="480" height="480">
+      <figcaption>Lic. Alfonso Villarreal · Abogado idóneo en Panamá · <span class="pend">pendiente</span> retrato de la sesión fotográfica (toma 4:5)</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">Quién le atiende</span>
+      <h2 class="h2" id="abogado-t">Rigor jurídico, transparencia y acompañamiento responsable.</h2>
+      <p style="margin:0 0 6px;max-width:62ch">Naturalízate.pa es una oficina legal en Ciudad de Panamá enfocada en los procesos de nacionalidad panameña por naturalización. El despacho está dirigido por el Lic. Alfonso Villarreal, abogado idóneo en Panamá, y atiende cada caso de forma personalizada: su caso lo analiza y le explica él.</p>
+      <ul class="verify" aria-label="Lo que puede verificar hoy">
+        <li><span><b>Abogado idóneo en Panamá.</b> Formación y colegiatura: <span class="pend">pendiente</span> datos del despacho.</span></li>
+        <li><span><b>Oficina con dirección verificable.</b> Scotia Plaza, Piso 7 · Avenida Federico Boyd, Ciudad de Panamá — <a href="https://www.google.com/maps/search/?api=1&amp;query=Scotia+Plaza+Piso+7+Av+Federico+Boyd+Panama" rel="noopener">ver en Google Maps ↗</a></span></li>
+        <li><span><b>Precio publicado.</b> La Auditoría Jurídica de Caso cuesta US$49, honorario único; la representación posterior se cotiza por escrito.</span></li>
+        <li><span><b>Sin promesas de aprobación.</b> No prometemos resultados ni plazos que dependen del Estado; explicamos el alcance, los honorarios y los obstáculos antes de iniciar.</span></li>
+        <li><span><b>Si no procede, se lo decimos.</b> La evaluación sirve para eso: no le propondremos un trámite improcedente.</span></li>
+      </ul>
+      <blockquote class="quote">«Primero evaluamos su caso. Después determinamos si conviene iniciar el proceso.»</blockquote>
+      <div class="contactline">
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.1 7.4l-4.8 1.1 1.2-4.6A8.3 8.3 0 1 1 20.4 11.7Z"/></svg><a href="https://wa.me/50762557583">WhatsApp +507 6255-7583</a></span>
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:villarreallawyers@proton.me">villarreallawyers@proton.me</a></span>
+      </div>
+      <div class="actions"><a class="btn" href="#evaluar">Evaluar mi caso</a><a class="textlink" href="servicios.html">Áreas de práctica ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · PREGUNTAS (objeciones) ============ -->
+<section id="preguntas" class="gray" aria-labelledby="faq-t">
+  <div class="shell">
+    <span class="eyebrow">Preguntas frecuentes</span>
+    <h2 class="h2" id="faq-t">Lo que preguntan antes de evaluar su caso</h2>
+    <p class="lead">Respuestas breves y sin letra pequeña. El detalle está en <a href="informacion-legal.html">información legal</a>.</p>
+    <div class="faq">
+      <details open><summary>¿Tener cédula E significa que puedo naturalizarme?</summary><div class="a"><p>No por sí sola. La cédula E acredita su condición de residente permanente, pero para solicitar la naturalización deben verificarse además el tiempo consecutivo de residencia, el historial migratorio, la documentación y los demás requisitos constitucionales.</p></div></details>
+      <details><summary>¿Cuánto tiempo tarda el proceso de naturalización?</summary><div class="a"><p>Depende de la vía aplicable, la integridad documental del expediente y los tiempos administrativos de las autoridades competentes. No prometemos plazos: la duración no la controla el despacho.</p></div></details>
+      <details><summary>¿Qué ocurre si he salido de Panamá durante mi residencia?</summary><div class="a"><p>Las salidas no descartan automáticamente una solicitud, pero deben evaluarse según su duración, frecuencia, fechas y categoría migratoria. En la Auditoría se revisan frente a su historial migratorio.</p></div></details>
+      <details><summary>¿Debo estar físicamente en Panamá durante todo el procedimiento?</summary><div class="a"><p>No necesariamente durante todo el trámite, pero existen diligencias presenciales obligatorias, como la entrevista, las verificaciones personales y el examen de conocimientos, cuando apliquen.</p></div></details>
+      <details><summary>¿Puedo iniciar la evaluación desde el extranjero?</summary><div class="a"><p>Sí. Tanto la orientación inicial gratuita como la Auditoría Jurídica de Caso (US$49) se realizan a distancia: la auditoría es una llamada telefónica con el Lic. Alfonso Villarreal.</p></div></details>
+      <details><summary>¿Qué documentos debo presentar?</summary><div class="a"><p>La lista depende de la vía aplicable, su nacionalidad, estado civil, historial migratorio y situación económica. En la Auditoría recibe la lista que corresponde a su caso; la <a href="guia.html">guía del despacho</a> ofrece una orientación general.</p></div></details>
+      <details><summary>¿Cuánto cuesta la auditoría y qué incluye?</summary><div class="a"><p>US$49, honorario único, por una llamada telefónica con el Lic. Alfonso Villarreal que incluye el análisis de sus antecedentes, la revisión de la documentación que comparta, la identificación de riesgos y la explicación de los siguientes pasos. No incluye la representación ni la presentación de la solicitud: esas actuaciones se cotizan por escrito.</p></div></details>
+      <details><summary>¿Qué sucede si mi caso no es viable?</summary><div class="a"><p>Se lo indicamos con total transparencia y sustento jurídico durante la auditoría, sin proponerle un trámite improcedente. Cuando corresponda, le explicamos qué aspectos conviene regularizar antes de volver a evaluar.</p></div></details>
+      <details><summary>¿Cómo se contratan los servicios jurídicos posteriores?</summary><div class="a"><p>Si tras la auditoría se confirma una alternativa jurídicamente viable, presentamos una propuesta de honorarios por escrito con el alcance, las etapas, los gastos de terceros y la forma de pago. Nada empieza sin esa propuesta aceptada.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · CIERRE + CONTACTO (¿cómo empiezo?) ============ -->
+<section id="contacto" class="navy closing" aria-labelledby="contacto-t">
+  <div class="shell grid">
+    <div>
+      <span class="eyebrow on-dark">Empiece por el paso 1</span>
+      <h2 class="h2" id="contacto-t">¿Listo para saber si su caso puede avanzar?</h2>
+      <p class="lead">Envíe su caso por WhatsApp en un minuto. La orientación inicial es gratuita y sin compromiso; la Auditoría Jurídica de Caso, US$49.</p>
+      <div class="actions">
+        <a class="btn gold" href="#evaluar">Evaluar mi caso</a>
+        <a class="btn outline-light" href="https://wa.me/50762557583?text=Hola%2C%20quisiera%20solicitar%20la%20Auditor%C3%ADa%20Jur%C3%ADdica%20de%20Caso%20(US%2449)%20con%20el%20Lic.%20Alfonso%20Villarreal.">Solicitar la Auditoría US$49</a>
+      </div>
+      <p class="legal" style="margin-top:28px">Saber antes de empezar.</p>
+    </div>
+    <div class="contacts">
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.1 7.4l-4.8 1.1 1.2-4.6A8.3 8.3 0 1 1 20.4 11.7Z"/></svg><span><a href="https://wa.me/50762557583">WhatsApp +507 6255-7583</a><small>El mismo número para orientación gratuita y para coordinar la Auditoría.</small></span></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><a href="mailto:villarreallawyers@proton.me">villarreallawyers@proton.me</a><small>Para documentos y propuestas por escrito.</small></span></div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Scotia Plaza, Piso 7 · Avenida Federico Boyd · Ciudad de Panamá<small><a href="https://www.google.com/maps/search/?api=1&amp;query=Scotia+Plaza+Piso+7+Av+Federico+Boyd+Panama" rel="noopener">Ver ubicación en Google Maps ↗</a> · Con cita previa.</small></span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="shell">
+    <div class="top">
+      <div class="brand">
+        <img src="marca/svg/isotipo-tecla-navy.svg" width="512" height="512" alt="">
+        <div><strong>Naturalízate<span>.pa</span></strong><small>Abogado · Nacionalidad panameña<br>Scotia Plaza, Piso 7 · Avenida Federico Boyd · Ciudad de Panamá<br><a href="https://wa.me/50762557583" style="color:inherit">WhatsApp +507 6255-7583</a> · <a href="mailto:villarreallawyers@proton.me" style="color:inherit">villarreallawyers@proton.me</a></small><div class="esl">Saber antes de empezar.</div></div>
+      </div>
+      <div class="cols">
+        <div><b>Despacho</b><a href="servicios.html">Áreas de práctica</a><a href="vias.html">Vías de naturalización</a><a href="honorarios.html">Honorarios</a><a href="verificacion.html">Verificación</a></div>
+        <div><b>Información</b><a href="guia.html">Guía de requisitos</a><a href="informacion-legal.html">Información legal</a><a href="aviso-legal.html">Aviso legal</a><a href="contacto.html">Contacto</a></div>
+        <div><b>Horario</b><span>Lunes a viernes <span class="pend" style="border-color:rgba(197,165,114,.6);color:#C5A572">pendiente</span></span><span>Atención a distancia, desde Panamá o desde el extranjero.</span></div>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Naturalízate.pa · Lic. Alfonso Villarreal</span><span>Despacho privado. No afiliado al Estado panameño. La información es general y no garantiza un resultado.</span></div>
+  </div>
+</footer>
+
+<!-- ============ BARRA FIJA (móvil) ============ -->
+<div class="bar" id="bar" aria-label="Acciones">
+  <a class="btn" href="#evaluar">Evaluar mi caso</a>
+  <a class="btn wa" href="https://wa.me/50762557583?text=Hola%2C%20quisiera%20solicitar%20la%20Auditor%C3%ADa%20Jur%C3%ADdica%20de%20Caso%20(US%2449)%20con%20el%20Lic.%20Alfonso%20Villarreal.">Auditoría US$49</a>
+</div>
+
+<script>
+(function () {
+  const WA = "50762557583";
+  const waUrl = (m) => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+  const form = document.getElementById("form");
+  const fields = [...form.querySelectorAll("[data-qual-field]")];
+  const required = fields.filter((f) => f.required);
+  const count = form.querySelector("[data-qual-count]");
+  const fill = form.querySelector("[data-qual-fill]");
+  const success = form.querySelector("[data-qual-success]");
+  const reopen = form.querySelector("[data-qual-reopen]");
+  const update = () => {
+    const n = required.filter((f) => f.value.trim()).length;
+    count.textContent = `${n} de ${required.length} respondidas`;
+    fill.style.width = `${(n / required.length) * 100}%`;
+  };
+  fields.forEach((f) => { f.addEventListener("change", update); f.addEventListener("input", update); f.addEventListener("blur", () => f.closest(".field").classList.toggle("invalid", f.required && !f.value.trim())); });
+  update();
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const lines = ["Hola, les escribo desde el sitio de Naturalízate.pa. Completé el formulario para evaluar mi caso de naturalización.", ""];
+    for (const f of fields) { const v = String(f.value).trim(); if (v) lines.push(`${f.name}: ${v}`); }
+    const msg = lines.join("\n");
+    window.open(waUrl(msg), "_blank", "noopener");
+    reopen.href = waUrl(msg);
+    success.hidden = false; success.focus();
+  });
+  /* barra fija: visible cuando el formulario sale de pantalla */
+  const bar = document.getElementById("bar");
+  const hero = document.getElementById("evaluar");
+  document.body.classList.add("bar-ready");
+  if ("IntersectionObserver" in window) {
+    let visible = true;
+    const render = () => bar.classList.toggle("show", !visible);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; render(); }, { threshold: 0.15 }).observe(form);
+    render();
+  } else { bar.classList.add("show"); }
+  /* menú móvil */
+  const tog = document.querySelector(".menu-toggle"), mnav = document.getElementById("mnav");
+  tog.addEventListener("click", () => { const open = mnav.classList.toggle("open"); tog.setAttribute("aria-expanded", String(open)); });
+  mnav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { mnav.classList.remove("open"); tog.setAttribute("aria-expanded", "false"); }));
+})();
+</script>
+</body>
+</html>

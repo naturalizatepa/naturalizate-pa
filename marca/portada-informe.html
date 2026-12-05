@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auditoría Jurídica de Caso — portada y estructura del informe · Naturalízate.pa</title>
+<!--
+  INFORME DE AUDITORÍA JURÍDICA DE CASO · Etapa 3 (propuesta)
+  · Página 1: portada navy (logotipo oscuro, isotipo oro, campos de cliente/fecha/referencia, confidencialidad).
+  · Página 2: estructura del informe que el despacho redacta + nota metodológica y limitaciones.
+  · El sello circular solo aparece aquí, en el interior, y como opción sujeta a la revisión deontológica.
+  · Imprimir a PDF: tamaño carta, márgenes «Ninguno».
+-->
+<style>
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  :root { --navy:#0D1B2A; --navy-deep:#060F17; --gold:#C5A572; --gold-text:#7A5E31; --slate:#5C6772; --on-navy:#C6D1DB; --ink:#212529; --line:#DEE2E6; --cream:#F8F4EC; --serif:"Playfair Display", Georgia, serif; --sans: Inter, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9ECEF; color: var(--ink); font: 400 11pt/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  .nota { max-width: 8.5in; margin: 24px auto 0; padding: 12px 18px; background: #fff; border-left: 3px solid var(--gold); font-size: 9.5pt; color: var(--slate); }
+  .nota b { color: var(--navy); }
+  .pagina { width: 8.5in; height: 11in; margin: 20px auto; background: #fff; box-shadow: 0 10px 30px rgba(13,27,42,.12); position: relative; overflow: hidden; page-break-after: always; }
+  .pagina:last-child { page-break-after: auto; }
+  /* --- portada --- */
+  .portada { background: var(--navy); color: #fff; padding: 1in; display: flex; flex-direction: column; }
+  .portada img.logo { width: 2.9in; height: auto; display: block; }
+  .portada .eyebrow { margin-top: 2.2in; color: var(--gold); font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+  .portada h1 { margin: 12px 0 6px; font: 500 34pt/1.1 var(--serif); letter-spacing: -.01em; max-width: 6in; }
+  .portada h2 { margin: 0 0 1in; font: italic 500 16pt/1.3 var(--serif); color: var(--gold); }
+  .portada dl { display: grid; grid-template-columns: 1.5in 1fr; gap: 10px 16px; margin: 0; font-size: 10.5pt; max-width: 5in; }
+  .portada dt { color: var(--on-navy); font-size: 8pt; text-transform: uppercase; letter-spacing: .12em; padding-top: 4px; }
+  .portada dd { margin: 0; }
+  .portada dd .campo { border-bottom-color: var(--gold); color: var(--on-navy); }
+  .portada .iso { position: absolute; right: 1in; bottom: 1.15in; width: 1.35in; height: auto; }
+  .portada .pie { margin-top: auto; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; gap: 30px; align-items: flex-end; }
+  .portada .esl { font: italic 500 12pt/1.3 var(--serif); color: var(--gold); }
+  .portada .conf { font-size: 7.5pt; color: var(--on-navy); max-width: 3.4in; text-align: right; line-height: 1.5; }
+  /* --- interior --- */
+  .interior { padding: .9in 1in; }
+  .interior .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 1px solid var(--navy); padding-bottom: 10px; }
+  .interior .cab img { width: 1.7in; height: auto; display: block; }
+  .interior .cab .doc { text-align: right; font-size: 8pt; color: var(--slate); text-transform: uppercase; letter-spacing: .12em; }
+  .interior h1 { font: 500 22pt/1.15 var(--serif); color: var(--navy); margin: 34px 0 6px; }
+  .interior .lead { color: var(--slate); margin: 0 0 24px; max-width: 6in; }
+  ol.indice { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.indice li { counter-increment: s; display: grid; grid-template-columns: 42px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); margin: 0; }
+  ol.indice li::before { content: counter(s, decimal-leading-zero); font: 500 15pt/1 var(--serif); color: var(--gold-text); padding-top: 2px; }
+  ol.indice b { display: block; color: var(--navy); font-weight: 600; font-size: 10.5pt; }
+  ol.indice span { color: var(--slate); font-size: 9.5pt; }
+  .nota-met { margin-top: 28px; background: var(--cream); border-left: 3px solid var(--gold); padding: 14px 18px; font-size: 9pt; color: var(--slate); line-height: 1.55; max-width: 6.5in; }
+  .nota-met b { color: var(--navy); display: block; margin-bottom: 4px; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
+  .cierre { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; gap: 24px; }
+  .cierre .sello { width: 1.25in; height: 1.25in; opacity: .9; }
+  .cierre .sello small { display: block; font-size: 7pt; color: #8A3D3B; max-width: 1.6in; line-height: 1.4; margin-top: 6px; }
+  .cierre .firma { flex: 1; }
+  .cierre .linea { border-top: 1px solid var(--navy); padding-top: 6px; font-size: 9pt; color: var(--slate); max-width: 3in; }
+  .cierre .linea b { display: block; color: var(--navy); }
+  .campo { display: inline; padding: 0 3px; border-bottom: 1px dashed var(--gold); color: var(--slate); font-style: italic; }
+  @media print { @page { size: Letter; margin: 0 } body { background: #fff } .nota { display: none } .pagina { margin: 0; box-shadow: none } }
+</style>
+</head>
+<body>
+<div class="nota"><b>Plantilla · Etapa 3 (propuesta).</b> Página 1: portada del informe de Auditoría. Página 2: estructura que sigue el informe y nota metodológica. El sello circular aparece solo en el cierre, como opción sujeta a la revisión deontológica. Imprimir a PDF: tamaño carta, márgenes «Ninguno».</div>
+
+<!-- ============ PÁGINA 1 · PORTADA ============ -->
+<section class="pagina portada">
+  <img class="logo" src="svg/logotipo-oscuro.svg" alt="Naturalízate.pa">
+  <div class="eyebrow">Auditoría Jurídica de Caso · Informe de evaluación</div>
+  <h1>Informe de evaluación de su caso</h1>
+  <h2>Saber antes de empezar.</h2>
+  <dl>
+    <dt>Preparado para</dt><dd><span class="campo">[Nombre completo del cliente]</span></dd>
+    <dt>Fecha</dt><dd><span class="campo">[día de mes de año]</span></dd>
+    <dt>Referencia</dt><dd><span class="campo">[NP-AAAA-NNN]</span></dd>
+    <dt>Elaborado por</dt><dd>Lic. Alfonso Villarreal · Abogado</dd>
+  </dl>
+  <img class="iso" src="svg/isotipo-oro.svg" alt="">
+  <div class="pie">
+    <div class="esl">Naturalízate.pa · Ciudad de Panamá</div>
+    <div class="conf">Documento privado y confidencial, preparado únicamente para la persona indicada. Contiene apreciaciones jurídicas basadas en la información recibida; no garantiza ningún resultado.</div>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 2 · ESTRUCTURA ============ -->
+<section class="pagina interior">
+  <div class="cab">
+    <img src="svg/logotipo-claro.svg" alt="Naturalízate.pa">
+    <div class="doc">Informe de Auditoría · <span class="campo">[referencia]</span><br>Confidencial</div>
+  </div>
+  <h1>Estructura del informe</h1>
+  <p class="lead">Cada informe sigue el mismo orden: primero los hechos que usted nos dio, después los documentos, después el análisis. La recomendación viene al final y está separada de la opinión sobre cada requisito.</p>
+  <ol class="indice">
+    <li><div><b>Información recibida</b><span>Lo que usted declaró en el formulario, la llamada y la correspondencia, con fecha.</span></div></li>
+    <li><div><b>Su situación migratoria</b><span>Nacionalidad, estatus actual, tiempo de residencia acreditado, vínculos familiares con nacionales panameños, si los hay.</span></div></li>
+    <li><div><b>Documentación revisada</b><span>Lista de documentos recibidos, vigencia y consistencia entre ellos (nombres, fechas, números).</span></div></li>
+    <li><div><b>Requisitos aplicables</b><span>La vía de naturalización que corresponde a su situación y qué exige cada requisito, con la norma aplicable a la fecha del informe.</span></div></li>
+    <li><div><b>Análisis</b><span>Requisito por requisito: cumple / cumple con salvedades / no cumple / no acreditado todavía.</span></div></li>
+    <li><div><b>Riesgos y obstáculos</b><span>Lo que puede retrasar o impedir la solicitud, ordenado por gravedad, y qué lo resuelve.</span></div></li>
+    <li><div><b>Alternativas</b><span>Otras vías o el momento adecuado para presentar, si las hay.</span></div></li>
+    <li><div><b>Recomendación</b><span>Una sola: procede presentar / procede después de regularizar … / no procede en este momento. Con la razón en una frase.</span></div></li>
+    <li><div><b>Siguientes pasos</b><span>Si procede: qué haría el despacho, en qué orden y con qué honorarios (propuesta aparte). Si no procede: qué puede hacer usted y cuándo volver a evaluar.</span></div></li>
+    <li><div><b>Anexo</b><span>Copia índice de los documentos revisados y de las normas citadas.</span></div></li>
+  </ol>
+  <div class="nota-met"><b>Nota metodológica y limitaciones</b>Este informe se basa exclusivamente en la información y los documentos indicados en las secciones 01 y 03, y en la normativa vigente a la fecha de emisión. No constituye una garantía de resultado ni una opinión sobre el criterio que aplique la autoridad. Si algún dato cambia o falta un documento, la recomendación puede variar; el despacho lo indicará expresamente. Documento privado y confidencial.</div>
+  <div class="cierre">
+    <div class="sello"><img class="sello" src="../svg/sello-circular-navy.svg" alt="Sello opcional"><small>Opcional · solo interior · <span class="campo">[sujeto a revisión deontológica]</span></small></div>
+    <div class="firma"><div class="linea"><b>Lic. Alfonso Villarreal</b>Abogado · Naturalízate.pa · <span class="campo">[fecha]</span></div></div>
+  </div>
+</section>
+</body>
+</html>

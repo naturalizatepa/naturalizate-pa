@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta de servicios profesionales — plantilla · Naturalízate.pa</title>
+<!--
+  PLANTILLA DE PROPUESTA / PRESUPUESTO · Etapa 3 (propuesta)
+  · Tamaño carta. Se rellenan los campos entre corchetes (clase .campo) y se imprime a PDF (Ctrl+P → Guardar como PDF).
+  · Cabecera y pie se repiten en todas las páginas al imprimir (thead/tfoot).
+  · Ninguna afirmación de resultado: la propuesta describe alcance, honorarios y condiciones, no desenlaces.
+-->
+<style>
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  :root { --navy:#0D1B2A; --navy-deep:#060F17; --gold:#C5A572; --gold-text:#7A5E31; --slate:#5C6772; --ink:#212529; --line:#DEE2E6; --cream:#F8F4EC; --serif:"Playfair Display", Georgia, serif; --sans: Inter, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E9ECEF; color: var(--ink); font: 400 11.5pt/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  .nota { max-width: 8.5in; margin: 24px auto 0; padding: 12px 18px; background: #fff; border-left: 3px solid var(--gold); font-size: 9.5pt; color: var(--slate); }
+  .nota b { color: var(--navy); }
+  .pagina { width: 8.5in; min-height: 11in; margin: 20px auto; background: #fff; box-shadow: 0 10px 30px rgba(13,27,42,.12); }
+  .portada { padding: 1.1in 1in; display: flex; flex-direction: column; min-height: 11in; page-break-after: always; }
+  .portada .marca img { width: 2.6in; height: auto; display: block; }
+  .portada h1 { margin: 1.5in 0 10px; font: 500 30pt/1.12 var(--serif); color: var(--navy); letter-spacing: -.01em; max-width: 6.2in; }
+  .portada h1 em { font-style: italic; color: var(--gold-text); }
+  .portada .sub { font-size: 13pt; color: var(--slate); margin: 0 0 1.1in; max-width: 5.5in; }
+  .portada dl { display: grid; grid-template-columns: 1.6in 1fr; gap: 10px 16px; margin: 0; font-size: 10.5pt; }
+  .portada dt { color: var(--slate); font-size: 8.5pt; text-transform: uppercase; letter-spacing: .12em; padding-top: 3px; }
+  .portada dd { margin: 0; color: var(--navy); }
+  .portada .pie { margin-top: auto; padding-top: 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .portada .pie .esl { font: italic 500 13pt/1.3 var(--serif); color: var(--gold-text); }
+  .portada .pie .leg { font-size: 7.5pt; color: var(--slate); max-width: 3.4in; text-align: right; line-height: 1.45; }
+  table.hoja { width: 100%; border-collapse: collapse; }
+  table.hoja td { padding: 0; }
+  .cab { padding: .55in 1in 0; }
+  .cab .fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .cab img { width: 1.9in; height: auto; display: block; }
+  .cab .contacto { text-align: right; font-size: 7.5pt; color: var(--slate); line-height: 1.5; }
+  .cab .contacto b { color: var(--navy); font-weight: 600; }
+  .cab .filete { height: 1px; background: var(--gold); margin-top: 9px; }
+  .cuerpo { padding: .35in 1in .3in; }
+  .pie { padding: 0 1in .6in; }
+  .pie .filete { height: 1px; background: var(--line); margin-bottom: 9px; }
+  .pie .fila { display: flex; justify-content: space-between; gap: 24px; font-size: 7.5pt; color: var(--slate); }
+  .pie .esl { font: italic 500 9pt/1.3 var(--serif); color: var(--gold-text); }
+  .pie .leg { max-width: 4.6in; text-align: right; line-height: 1.45; }
+  h2 { font: 500 15pt/1.25 var(--serif); color: var(--navy); margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h2 .n { color: var(--gold-text); font-size: 11pt; margin-right: 10px; }
+  h3 { font: 500 11.5pt/1.3 var(--serif); color: var(--navy); margin: 16px 0 4px; }
+  p { margin: 0 0 9px; max-width: 6.4in; }
+  ul { margin: 0 0 9px; padding-left: 18px; max-width: 6.4in; } li { margin: 3px 0; }
+  .campo { display: inline; padding: 0 3px; border-bottom: 1px dashed var(--gold); color: var(--slate); font-style: italic; }
+  .op { color: #8A3D3B; }
+  .tab { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10pt; }
+  .tab th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); padding: 6px 8px; border-bottom: 1px solid var(--navy); font-weight: 600; }
+  .tab td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tab td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tab tr.tot td { border-bottom: 0; font-weight: 600; color: var(--navy); padding-top: 10px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 10px 0 12px; }
+  .dos .caja { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .dos .caja h4 { margin: 0 0 6px; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; }
+  .dos .si h4 { color: #1E6B4A; } .dos .no h4 { color: #8A3D3B; }
+  .dos ul { margin: 0; padding-left: 16px; font-size: 10pt; }
+  .pasos { list-style: none; margin: 8px 0 12px; padding: 0; counter-reset: p; }
+  .pasos li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); margin: 0; }
+  .pasos li::before { counter-increment: p; content: counter(p, decimal-leading-zero); font: 500 16pt/1 var(--serif); color: var(--gold-text); }
+  .pasos b { display: block; color: var(--navy); font-weight: 600; }
+  .pasos span { color: var(--slate); font-size: 10pt; }
+  .firma { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+  .firma .linea { border-top: 1px solid var(--navy); padding-top: 6px; font-size: 9pt; color: var(--slate); min-height: 60px; }
+  .firma .linea b { display: block; color: var(--navy); font-weight: 600; }
+  .small { font-size: 8.5pt; color: var(--slate); line-height: 1.5; }
+  .corte { page-break-before: always; }
+  @media print { @page { size: Letter; margin: 0 } body { background: #fff } .nota { display: none } .pagina { margin: 0; box-shadow: none; width: 8.5in; min-height: 0 } }
+</style>
+</head>
+<body>
+<div class="nota"><b>Plantilla · Etapa 3 (propuesta).</b> Los campos <span class="campo">[entre corchetes]</span> se rellenan por documento. La cabecera y el pie se repiten en cada página al imprimir. Imprimir a PDF: tamaño carta, márgenes «Ninguno» (la plantilla ya lleva sus márgenes). No contiene ninguna promesa de resultado: si el caso no procede, la sección 2 lo dice.</div>
+
+<!-- ================= PORTADA ================= -->
+<section class="pagina portada">
+  <div class="marca"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <h1>Propuesta de servicios profesionales <em>para su proceso de nacionalidad panameña</em></h1>
+  <p class="sub">Preparada a partir de la Auditoría Jurídica de Caso realizada el <span class="campo">[fecha de la llamada]</span>.</p>
+  <dl>
+    <dt>Preparada para</dt><dd><span class="campo">[Nombre completo del cliente]</span></dd>
+    <dt>Fecha</dt><dd><span class="campo">[día de mes de año]</span></dd>
+    <dt>Referencia</dt><dd><span class="campo">[NP-AAAA-NNN]</span></dd>
+    <dt>Válida hasta</dt><dd><span class="campo">[fecha — 30 días]</span></dd>
+    <dt>Elaborada por</dt><dd>Lic. Alfonso Villarreal · Abogado · Naturalízate.pa</dd>
+  </dl>
+  <div class="pie">
+    <div class="esl">Saber antes de empezar.</div>
+    <div class="leg">Despacho privado. No afiliado al Estado panameño. Esta propuesta describe alcance, honorarios y condiciones; no garantiza ningún resultado.</div>
+  </div>
+</section>
+
+<!-- ================= CUERPO (cabecera y pie repetidos) ================= -->
+<table class="hoja pagina"><thead><tr><td>
+  <div class="cab"><div class="fila">
+    <img src="svg/logotipo-claro.svg" alt="Naturalízate.pa">
+    <div class="contacto"><b>Lic. Alfonso Villarreal</b> · Abogado · Nacionalidad panameña<br>WhatsApp +507 6255-7583 · villarreallawyers@proton.me<br>Scotia Plaza, Piso 7 · Avenida Federico Boyd · Ciudad de Panamá</div>
+  </div><div class="filete"></div></div>
+</td></tr></thead>
+<tbody><tr><td><div class="cuerpo">
+
+  <h2><span class="n">01</span>Resumen de su situación</h2>
+  <p>Según la información y los documentos que nos proporcionó el <span class="campo">[fecha]</span>, usted es nacional de <span class="campo">[país]</span>, reside en Panamá desde <span class="campo">[mes/año]</span> — <span class="campo">[X]</span> años —, con estatus migratorio <span class="campo">[permanente / provisional / otro]</span> y <span class="campo">[sin vínculo familiar / con cónyuge panameño(a) / con hijo(a) panameño(a)]</span>.</p>
+  <p>Esta propuesta se basa exclusivamente en esa información. Cualquier dato distinto que aparezca después puede cambiar el alcance o la recomendación.</p>
+
+  <h2><span class="n">02</span>Lo que recomendamos</h2>
+  <p class="op"><span class="campo">[Elegir una de las dos opciones y eliminar la otra.]</span></p>
+  <p><b>Opción A — El caso puede avanzar.</b> Recomendamos iniciar la vía de <span class="campo">[naturalización por residencia / por vínculo familiar / otra]</span>. En la Auditoría no identificamos obstáculos que impidan presentar, con las salvedades de la sección 05.</p>
+  <p><b>Opción B — No recomendamos presentar en este momento.</b> Por <span class="campo">[motivo: tiempo de residencia insuficiente / estatus migratorio no consolidado / documentación pendiente]</span>, presentar ahora <span class="campo">[expondría la solicitud a un rechazo / no cumple el requisito de …]</span>. Le explicamos qué conviene regularizar antes de volver a evaluar el caso, sin costo adicional por la reevaluación <span class="campo">[confirmar]</span>.</p>
+
+  <h2><span class="n">03</span>Alcance de los servicios</h2>
+  <table class="tab">
+    <thead><tr><th style="width:26%">Etapa</th><th>Qué incluye</th><th style="width:18%">Plazo estimado</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Preparación</b></td><td>Revisión definitiva de requisitos, lista de documentos personalizada, verificación de traducciones y autenticaciones que correspondan.</td><td><span class="campo">[X]</span> semanas</td></tr>
+      <tr><td><b>2. Presentación</b></td><td>Elaboración y firma de la solicitud y poder; presentación ante el Tribunal Electoral; comprobante de radicación.</td><td><span class="campo">[X]</span> semanas</td></tr>
+      <tr><td><b>3. Seguimiento</b></td><td>Monitoreo del expediente, respuesta a requerimientos, informes de estado <span class="campo">[mensuales]</span>.</td><td>Según la autoridad</td></tr>
+      <tr><td><b>4. Resolución</b></td><td>Entrega de la resolución y orientación sobre los pasos siguientes <span class="campo">[registro civil, cédula, si aplican]</span>.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Los plazos son estimaciones de trabajo del despacho; la duración del trámite depende de la autoridad y no es controlable por el despacho.</p>
+
+  <h2><span class="n">04</span>Honorarios y forma de pago</h2>
+  <table class="tab">
+    <thead><tr><th>Concepto</th><th style="width:30%">Momento de pago</th><th style="width:18%;text-align:right">Honorarios</th></tr></thead>
+    <tbody>
+      <tr><td>Auditoría Jurídica de Caso (ya realizada)</td><td>Pagada</td><td class="num">US$49</td></tr>
+      <tr><td>Servicios profesionales — etapa 1 y 2</td><td>Al firmar esta propuesta</td><td class="num"><span class="campo">[US$]</span></td></tr>
+      <tr><td>Servicios profesionales — etapa 3 y 4</td><td>Al notificarse la resolución</td><td class="num"><span class="campo">[US$]</span></td></tr>
+      <tr class="tot"><td>Total honorarios profesionales</td><td></td><td class="num"><span class="campo">[US$]</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">Honorarios en dólares estadounidenses. Formas de pago: <span class="campo">[Yappy / transferencia bancaria / efectivo]</span>. Los honorarios no incluyen tasas gubernamentales, traducciones, autenticaciones ni gastos de terceros, que se cubren por separado <span class="campo">[ajustar a la práctica del despacho]</span>.</p>
+
+  <div class="dos">
+    <div class="caja si"><h4>Qué incluye</h4><ul><li>Todo el trabajo jurídico de las etapas descritas.</li><li>Comunicación directa con el Lic. Villarreal por WhatsApp y correo.</li><li>Informes de estado <span class="campo">[mensuales]</span>.</li><li>Reevaluación sin costo si la situación cambia antes de presentar.</li></ul></div>
+    <div class="caja no"><h4>Qué no incluye</h4><ul><li>Tasas, sellos y cargos de la autoridad.</li><li>Traducciones, autenticaciones y gastos de terceros.</li><li>Recursos administrativos o judiciales contra una resolución desfavorable <span class="campo">[se cotizan aparte]</span>.</li><li>Ningún resultado: nadie puede garantizar la aprobación de una naturalización.</li></ul></div>
+  </div>
+
+  <h2><span class="n">05</span>Riesgos y salvedades</h2>
+  <ul>
+    <li><span class="campo">[Riesgo 1 — p. ej. tiempo de residencia se acredita con documentos que deben renovarse]</span></li>
+    <li><span class="campo">[Riesgo 2 — p. ej. antecedentes o inconsistencias de nombre entre documentos]</span></li>
+    <li><span class="campo">[Riesgo 3]</span></li>
+  </ul>
+
+  <h2 class="corte"><span class="n">06</span>Cómo empezamos</h2>
+  <ol class="pasos">
+    <li><div><b>Firma de esta propuesta</b><span>Por escrito o por correo electrónico desde la dirección <span class="campo">[correo del cliente]</span>.</span></div></li>
+    <li><div><b>Pago inicial y documentos</b><span>Recibimos el comprobante y la lista de documentos; le enviamos la lista personalizada en 24 horas hábiles <span class="campo">[confirmar]</span>.</span></div></li>
+    <li><div><b>Preparación y firma del poder</b><span>Coordinamos la firma del poder y la solicitud; revisamos juntos cada dato antes de presentar.</span></div></li>
+    <li><div><b>Presentación y seguimiento</b><span>Le entregamos el comprobante de radicación y, desde ahí, informes de estado periódicos.</span></div></li>
+  </ol>
+
+  <h2><span class="n">07</span>Aceptación</h2>
+  <p>Al firmar, el cliente confirma que leyó esta propuesta, acepta el alcance, los honorarios y las condiciones descritas, y entiende que el despacho no garantiza el resultado del trámite.</p>
+  <div class="firma">
+    <div class="linea"><b>Lic. Alfonso Villarreal</b>Abogado · Naturalízate.pa · Fecha: <span class="campo">[  /  /    ]</span></div>
+    <div class="linea"><b><span class="campo">[Nombre del cliente]</span></b>Cédula / pasaporte: <span class="campo">[n.º]</span> · Fecha: <span class="campo">[  /  /    ]</span></div>
+  </div>
+
+</div></td></tr></tbody>
+<tfoot><tr><td><div class="pie"><div class="filete"></div><div class="fila"><div class="esl">Saber antes de empezar.</div><div class="leg">Despacho privado. No afiliado al Estado panameño. La información es general y no garantiza un resultado. · Propuesta <span class="campo">[referencia]</span> · Página <span class="campo">[n]</span></div></div></div></td></tr></tfoot></table>
+
+</body>
+</html>

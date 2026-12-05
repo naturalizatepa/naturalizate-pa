@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0D1B2A" />
+<title>Propuesta visual · Etapa 2 — Naturalízate.pa</title>
+<style>
+  /* ===== Sistema propuesto (Etapa 2). No está conectado a styles.css. ===== */
+  @font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; font-display: swap; src: url("assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); }
+
+  :root {
+    --navy-deep:#060F17; --navy:#0D1B2A; --navy-mid:#1B3A57;
+    --gold:#C5A572; --gold-hover:#D4B788; --gold-dark:#8C6D3B; --gold-text:#7A5E31; --gold-soft:#F8F4EC;
+    --white:#FFFFFF; --gray-50:#F8F9FA; --gray-100:#F1F3F5; --gray-200:#E9ECEF; --gray-300:#DEE2E6;
+    --slate:#5C6772; --ink:#212529; --on-navy:#C6D1DB;
+    --ok:#1E6B4A; --ok-bg:#EDF3EF; --no:#8A3D3B; --no-bg:#F7ECEC; --wa:#187942; --wa-hover:#136235;
+    --serif:"Playfair Display", Georgia, serif; --sans: Inter, Arial, sans-serif;
+    --r-card:12px; --r-field:8px; --r-btn:4px; --shadow:0 10px 30px rgba(13,27,42,.12);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--ink); background:var(--white); font:400 16.5px/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
+  img { max-width:100%; display:block; }
+  a { color:var(--navy-mid); }
+  .wrap { width:min(100% - 48px, 1180px); margin-inline:auto; }
+  .eyebrow { display:inline-block; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .eyebrow.on-dark { color:var(--gold); }
+  .h1 { margin:14px 0 18px; color:var(--navy); font:500 44px/1.15 var(--serif); letter-spacing:-.01em; }
+  .h2 { margin:10px 0 14px; color:var(--navy); font:500 30px/1.2 var(--serif); }
+  .h3 { margin:0 0 6px; color:var(--navy); font:500 20px/1.3 var(--serif); }
+  .lead { font-size:18px; line-height:1.6; color:var(--slate); margin:0 0 22px; }
+  .small { font-size:14px; color:var(--slate); }
+  .legal { font-size:12.5px; line-height:1.5; color:var(--slate); }
+  .pending { display:inline-block; padding:1px 7px; border:1px dashed var(--gold-dark); border-radius:4px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.04em; vertical-align:middle; }
+
+  /* Botones */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:10px 22px; border:1px solid var(--navy); border-radius:var(--r-btn); background:var(--navy); color:#fff; text-decoration:none; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:background .18s ease, transform .18s ease; cursor:pointer; }
+  .btn:hover { background:var(--navy-mid); transform:translateY(-1px); }
+  .btn.gold { border-color:var(--gold); background:var(--gold); color:var(--navy-deep); } .btn.gold:hover { background:var(--gold-hover); border-color:var(--gold-hover); }
+  .btn.outline { background:transparent; color:var(--navy); } .btn.outline:hover { background:var(--gray-50); }
+  .btn.outline-light { border-color:rgba(255,255,255,.5); background:transparent; color:#fff; } .btn.outline-light:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+  .btn.wa { border-color:var(--wa); background:var(--wa); color:#fff; } .btn.wa:hover { background:var(--wa-hover); border-color:var(--wa-hover); }
+  .btn.block { width:100%; }
+  .textlink { color:var(--navy-mid); font-weight:700; font-size:14px; text-underline-offset:3px; }
+  .textlink.on-dark { color:var(--gold-hover); }
+
+  /* Campos */
+  .field label { display:block; margin-bottom:6px; font-size:14px; font-weight:700; color:var(--ink); }
+  .field label small { color:var(--slate); font-weight:400; }
+  .field input, .field select, .field textarea { width:100%; min-height:48px; padding:10px 12px; border:1px solid var(--gray-300); border-radius:var(--r-field); background:#fff; color:var(--ink); font:400 16px/1.4 var(--sans); }
+  .field textarea { min-height:64px; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--navy-mid); outline-offset:1px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; }
+  .span2 { grid-column:1 / -1; }
+
+  /* Tablero */
+  .notice { background:var(--gold-soft); border-bottom:1px solid var(--gold); color:var(--gold-text); font-size:14px; font-weight:700; letter-spacing:.02em; }
+  .notice .wrap { display:flex; flex-wrap:wrap; gap:6px 18px; padding:10px 0; }
+  .notice span::before { content:"— "; }
+  .board-nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--gray-200); }
+  .board-nav .wrap { display:flex; flex-wrap:wrap; gap:4px 18px; padding:10px 0; font-size:13px; }
+  .board-nav a { text-decoration:none; font-weight:700; color:var(--navy-mid); } .board-nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .board-nav strong { color:var(--navy); font-weight:700; margin-right:8px; }
+  .board-section { padding:88px 0; border-top:1px solid var(--gray-200); }
+  .board-section.gray { background:var(--gray-50); }
+  .board-section.navy { background:var(--navy); color:#fff; border-top:0; }
+  .board-section.navy .h2, .board-section.navy .h3 { color:#fff; }
+  .board-section.navy .lead, .board-section.navy .small, .board-section.navy .legal { color:var(--on-navy); }
+  .caption { margin-top:18px; font-size:14px; color:var(--slate); max-width:78ch; }
+  .caption b { color:var(--navy); }
+
+  /* Paleta */
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:16px; }
+  .swatch { border:1px solid var(--gray-200); border-radius:var(--r-card); overflow:hidden; background:#fff; }
+  .swatch i { display:block; height:72px; }
+  .swatch div { padding:10px 12px; font-size:13px; line-height:1.45; color:var(--slate); }
+  .swatch b { display:block; color:var(--ink); font-size:14px; }
+  .swatch code { color:var(--navy-mid); font-size:12.5px; }
+  .ratio { display:flex; height:14px; margin-top:22px; border-radius:7px; overflow:hidden; }
+  .ratio span { display:block; height:100%; }
+  .legend { display:flex; gap:18px; margin-top:8px; font-size:13px; color:var(--slate); flex-wrap:wrap; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:6px; }
+
+  /* Tipografía */
+  .type-row { display:grid; grid-template-columns:180px minmax(0,1fr); gap:20px; align-items:baseline; padding:18px 0; border-top:1px solid var(--gray-200); }
+  .type-row:first-child { border-top:0; }
+  .type-row small { color:var(--slate); font-size:13px; line-height:1.4; }
+  .spec-display { font:500 56px/1.1 var(--serif); color:var(--navy); margin:0; }
+  .spec-h1 { font:500 44px/1.15 var(--serif); color:var(--navy); margin:0; }
+  .spec-h1 em { color:var(--gold-text); }
+  .spec-h2 { font:500 30px/1.2 var(--serif); color:var(--navy); margin:0; }
+  .spec-h3 { font:500 20px/1.3 var(--serif); color:var(--navy); margin:0; }
+  .spec-lead { font-size:18px; line-height:1.6; color:var(--slate); margin:0; max-width:60ch; }
+  .spec-body { margin:0; max-width:66ch; }
+  .spec-small { font-size:14px; color:var(--slate); margin:0; max-width:66ch; }
+  .spec-legal { font-size:12.5px; color:var(--slate); margin:0; }
+  .spec-num { font:500 40px/1 var(--serif); color:var(--gold-text); margin:0; }
+
+  /* Héroe */
+  .hero { display:grid; grid-template-columns:7fr 5fr; gap:56px; align-items:start; }
+  .hero .h1 { color:#fff; margin:14px 0 18px; }
+  .hero .h1 em { color:var(--gold-hover); }
+  .hero .lead { color:var(--on-navy); max-width:56ch; }
+  .points { list-style:none; margin:0 0 26px; padding:0; }
+  .points li { position:relative; padding:6px 0 6px 22px; color:#E6ECF1; font-size:16px; line-height:1.55; }
+  .points li::before { content:""; position:absolute; left:0; top:16px; width:7px; height:7px; background:var(--gold); }
+  .trust { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+  .trust img { width:56px; height:56px; border-radius:50%; object-fit:cover; object-position:center 28%; border:2px solid var(--gold); }
+  .trust p { margin:0; color:var(--on-navy); font-size:14px; line-height:1.5; }
+  .trust strong { color:#fff; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+  .card { background:#fff; color:var(--ink); border-radius:var(--r-card); padding:28px; box-shadow:var(--shadow); }
+  .card .step { margin:0 0 6px; color:var(--gold-text); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .card h2 { margin:0 0 4px; color:var(--navy); font:500 26px/1.2 var(--serif); }
+  .card .intro { margin:0 0 18px; color:var(--slate); font-size:14px; }
+  .progress { margin:18px 0 12px; }
+  .progress span { display:block; margin-bottom:6px; color:var(--slate); font-size:13px; font-weight:600; }
+  .track { height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden; } .track i { display:block; height:100%; width:60%; background:var(--wa); }
+  .card .note { margin:10px 0 0; font-size:12.5px; color:var(--slate); line-height:1.5; }
+
+  /* Autoridad */
+  .auth { display:grid; grid-template-columns:4fr 8fr; gap:56px; align-items:start; }
+  .auth figure { margin:0; }
+  .auth img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 30%; border-radius:var(--r-card); }
+  .auth figcaption { margin-top:8px; font-size:13px; color:var(--slate); }
+  .creds { list-style:none; margin:18px 0 22px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; }
+  .creds li { font-size:15px; color:var(--ink); padding-left:22px; position:relative; }
+  .creds li::before { content:""; position:absolute; left:0; top:11px; width:6px; height:6px; background:var(--navy-mid); }
+  .quote { margin:0 0 22px; padding:18px 22px; border-left:3px solid var(--gold); background:var(--gold-soft); color:var(--navy); font:italic 20px/1.5 var(--serif); border-radius:0 var(--r-field) var(--r-field) 0; }
+  .contactline { display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 22px; font-size:14px; color:var(--slate); }
+  .contactline span { display:inline-flex; align-items:center; gap:8px; }
+  .contactline svg { color:var(--navy-mid); }
+
+  /* Pasos */
+  .steps { list-style:none; margin:0; padding:0; }
+  .steps li { display:grid; grid-template-columns:88px minmax(0,1fr) 200px; gap:28px; align-items:start; padding:26px 0; border-top:1px solid var(--gray-200); }
+  .steps li:first-child { border-top:0; padding-top:6px; }
+  .steps .num { font:500 44px/1 var(--serif); color:var(--gold-text); }
+  .steps p { margin:6px 0 0; color:var(--slate); max-width:62ch; }
+  .tag { display:inline-block; justify-self:start; padding:5px 10px; border:1px solid var(--gray-300); border-radius:999px; color:var(--slate); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .tag.gold { border-color:var(--gold); background:var(--gold-soft); color:var(--gold-text); }
+
+  /* Oferta */
+  .offer { display:grid; grid-template-columns:7fr 5fr; gap:56px; align-items:start; }
+  .offer .points li { color:#E6ECF1; }
+  .price .label { margin:0; color:var(--slate); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .price .amount { margin:8px 0 6px; color:var(--navy); font:500 72px/1 var(--serif); }
+  .price .mode { margin:0 0 16px; font-size:16px; color:var(--ink); }
+  .price ul { margin:0 0 18px; padding-left:18px; font-size:14px; color:var(--slate); line-height:1.6; }
+
+  /* Antes / después */
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .panel { border:1px solid var(--gray-200); border-radius:var(--r-card); padding:24px; background:#fff; }
+  .panel.now { background:#f7f7f7; }
+  .panel h4 { margin:0 0 14px; font-size:14px; font-weight:700; color:var(--navy); letter-spacing:.02em; }
+  .panel h4 span { display:block; font-weight:400; color:var(--slate); font-size:12.5px; }
+  .now p { font-size:13px; line-height:1.7; color:#3b4249; margin:0 0 14px; }
+  .now .btn-old { display:inline-flex; align-items:center; min-height:38px; padding:8px 14px; border:1px solid var(--navy); border-radius:2px; background:var(--navy); color:#fff; font-size:11px; font-weight:700; }
+  .now small { display:block; margin-top:12px; font-size:10px; color:var(--slate); }
+  .new p { margin:0 0 16px; }
+  .new small { display:block; margin-top:12px; font-size:14px; color:var(--slate); }
+
+  /* Iconos */
+  .icons { display:flex; flex-wrap:wrap; gap:28px 40px; }
+  .icons figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:8px; font-size:13px; color:var(--slate); }
+  .icons svg { width:28px; height:28px; color:var(--navy); }
+  .icons figure.on-dark svg { color:var(--gold); }
+
+  .changes { margin:0; padding-left:22px; }
+  .changes li { margin:0 0 10px; max-width:80ch; }
+  .board-foot { padding:32px 0 48px; color:var(--slate); font-size:12.5px; border-top:1px solid var(--gray-200); }
+
+  @media (max-width: 960px) {
+    .hero, .auth, .offer { grid-template-columns:1fr; gap:32px; }
+    .steps li { grid-template-columns:64px minmax(0,1fr); }
+    .steps .tag { grid-column:2; }
+    .type-row { grid-template-columns:1fr; gap:6px; }
+    .ba { grid-template-columns:1fr; }
+    .h1 { font-size:34px; } .spec-display { font-size:40px; } .spec-h1 { font-size:34px; }
+    .board-section { padding:64px 0; }
+    .creds { grid-template-columns:1fr; }
+  }
+  @media (max-width: 560px) { .grid2 { grid-template-columns:1fr; } .wrap { width:min(100% - 36px, 1180px); } }
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap"><span>Propuesta visual · Etapa 2 (marca)</span><span>No aplicado al sitio</span><span>5 dic 2026</span><span>Archivo independiente, noindex</span></div></div>
+<nav class="board-nav" aria-label="Secciones de la propuesta"><div class="wrap"><strong>Naturalízate.pa</strong><a href="#paleta">Paleta</a><a href="#tipografia">Tipografía</a><a href="#componentes">Componentes</a><a href="#heroe">Héroe</a><a href="#autoridad">Autoridad</a><a href="#pasos">4 pasos</a><a href="#oferta">Oferta</a><a href="#antes">Antes / después</a><a href="#iconos">Iconos</a><a href="#cambios">Cambios</a></div></nav>
+
+<main>
+
+<!-- ================= PALETA ================= -->
+<section class="board-section" id="paleta"><div class="wrap">
+  <span class="eyebrow">Sistema visual · 01</span>
+  <h2 class="h2">Paleta: se conserva, con un token de texto accesible</h2>
+  <p class="lead">Navy como estructura, blanco y neutros como lectura, dorado solo en puntos focales (≤ 10 %). Verde WhatsApp exclusivo del envío del formulario y la barra fija.</p>
+  <div class="swatches">
+    <div class="swatch"><i style="background:#060F17"></i><div><b>Navy profundo</b><code>--navy-deep #060F17</code><br>Cabecera fija, pie</div></div>
+    <div class="swatch"><i style="background:#0D1B2A"></i><div><b>Navy institucional</b><code>--navy #0D1B2A</code><br>Titulares, fondos de conversión, botón primario</div></div>
+    <div class="swatch"><i style="background:#1B3A57"></i><div><b>Navy medio</b><code>--navy-mid #1B3A57</code><br>Hover, cierre de degradados</div></div>
+    <div class="swatch"><i style="background:#C5A572"></i><div><b>Dorado sobrio</b><code>--gold #C5A572</code><br>.pa, CTA sobre oscuro, cifra US$49 · 7,45:1 sobre navy</div></div>
+    <div class="swatch"><i style="background:#D4B788"></i><div><b>Dorado claro</b><code>--gold-hover #D4B788</code><br>Hover de botones dorados, cursivas sobre navy</div></div>
+    <div class="swatch"><i style="background:#7A5E31"></i><div><b>Dorado texto (nuevo)</b><code>--gold-text #7A5E31</code><br>Texto pequeño sobre claro · 6,05:1 blanco · 5,51:1 crema</div></div>
+    <div class="swatch"><i style="background:#8C6D3B"></i><div><b>Dorado oscuro</b><code>--gold-dark #8C6D3B</code><br>Solo numeraciones ≥ 18 px · 4,38:1 sobre crema (no para texto normal)</div></div>
+    <div class="swatch"><i style="background:#F8F4EC"></i><div><b>Crema dorado</b><code>--gold-soft #F8F4EC</code><br>Citas, tarjeta del paso 3, oferta</div></div>
+    <div class="swatch"><i style="background:#FFFFFF;border-bottom:1px solid #E9ECEF"></i><div><b>Blanco</b><code>--white #FFFFFF</code><br>Lectura principal</div></div>
+    <div class="swatch"><i style="background:#F8F9FA"></i><div><b>Gris 50 / 100</b><code>#F8F9FA / #F1F3F5</code><br>Bandas alternadas, badges</div></div>
+    <div class="swatch"><i style="background:#DEE2E6"></i><div><b>Gris 200 / 300</b><code>#E9ECEF / #DEE2E6</code><br>Bordes y campos</div></div>
+    <div class="swatch"><i style="background:#5C6772"></i><div><b>Slate / Ink</b><code>--slate #5C6772 · --ink #212529</code><br>Texto secundario / principal</div></div>
+    <div class="swatch"><i style="background:#1E6B4A"></i><div><b>Ok</b><code>--ok #1E6B4A · --ok-bg #EDF3EF</code><br>«Incluye», confirmaciones</div></div>
+    <div class="swatch"><i style="background:#8A3D3B"></i><div><b>Error</b><code>--no #8A3D3B · --no-bg #F7ECEC</code><br>«No incluye», validación</div></div>
+    <div class="swatch"><i style="background:#187942"></i><div><b>WhatsApp</b><code>--wa #187942 · --wa-hover #136235</code><br>Solo envío del formulario y barra fija · 5,45:1 con blanco</div></div>
+  </div>
+  <div class="ratio" aria-label="Proporción cromática 60/30/10"><span style="width:60%;background:#F8F9FA;border-right:1px solid #E9ECEF"></span><span style="width:30%;background:#0D1B2A"></span><span style="width:10%;background:#C5A572"></span></div>
+  <div class="legend"><span><i style="background:#F8F9FA;border:1px solid #E9ECEF"></i>60 % blancos y neutros claros</span><span><i style="background:#0D1B2A"></i>30 % navy</span><span><i style="background:#C5A572"></i>10 % dorado</span></div>
+</div></section>
+
+<!-- ================= TIPOGRAFÍA ================= -->
+<section class="board-section gray" id="tipografia"><div class="wrap">
+  <span class="eyebrow">Sistema visual · 02</span>
+  <h2 class="h2">Tipografía: Playfair Display para titulares, Inter para todo lo demás</h2>
+  <p class="lead">La escala hoy está comprimida (cuerpo 13 px, titular 30 px). Esta es la escala propuesta: cuerpo 16,5 px, titular 44 px, cifras en Playfair.</p>
+  <div class="type-row"><small>Display · Playfair 500 · 56 px / 1,1<br>Cifra US$49</small><p class="spec-display">US$49</p></div>
+  <div class="type-row"><small>H1 · Playfair 500 · 44 px / 1,15 → 32 móvil<br>Una sola vez por página</small><p class="spec-h1">¿Puede solicitar la nacionalidad panameña? <em>Descúbralo con una evaluación jurídica seria</em>.</p></div>
+  <div class="type-row"><small>H2 · Playfair 500 · 30 px / 1,2<br>Título de sección</small><p class="spec-h2">Cuatro pasos claros hasta la evaluación de su caso</p></div>
+  <div class="type-row"><small>H3 · Playfair 500 · 20 px / 1,3<br>Tarjetas, pasos, preguntas</small><p class="spec-h3">Llamada con el Lic. Alfonso Villarreal</p></div>
+  <div class="type-row"><small>Lead · Inter 400 · 18 px / 1,6<br>Subtítulo del héroe</small><p class="spec-lead">Complete el formulario en un minuto y envíelo por WhatsApp. Recibirá una orientación inicial gratuita para saber si su caso puede avanzar.</p></div>
+  <div class="type-row"><small>Cuerpo · Inter 400 · 16,5 px / 1,7 → 16 móvil<br>Máx. 66 caracteres por línea</small><p class="spec-body">Naturalízate.pa es una oficina legal en Ciudad de Panamá enfocada en los procesos de nacionalidad panameña por naturalización. Antes de iniciar cualquier trámite evaluamos el caso con rigor: usted sabe si procede, qué riesgos tiene y qué necesitaría.</p></div>
+  <div class="type-row"><small>Pequeño · Inter 400 · 14 px<br>Notas, pies de tarjeta</small><p class="spec-small">La Auditoría Jurídica de Caso es un servicio profesional independiente. No incluye automáticamente la representación ni la ejecución de trámites posteriores.</p></div>
+  <div class="type-row"><small>Legal · Inter 400 · 12,5 px<br>Descargos</small><p class="spec-legal">Despacho privado. No afiliado al Estado panameño. La información es general y no garantiza un resultado.</p></div>
+  <div class="type-row"><small>Eyebrow · Inter 700 · 12 px mayúsculas · tracking .14em</small><span class="eyebrow">Naturalización panameña · Orientación inicial gratuita</span></div>
+  <div class="type-row"><small>Botón · Inter 700 · 13 px mayúsculas · tracking .08em · alto 46 px</small><span><a class="btn" href="#componentes">Evaluar mi caso</a>&nbsp; <a class="btn gold" href="#componentes">Solicitar la Auditoría US$49</a></span></div>
+  <div class="type-row"><small>Numeración · Playfair 500 · 44 px</small><p class="spec-num">01 — 04</p></div>
+</div></section>
+
+<!-- ================= COMPONENTES ================= -->
+<section class="board-section" id="componentes"><div class="wrap">
+  <span class="eyebrow">Sistema visual · 03</span>
+  <h2 class="h2">Componentes: un CTA primario por pantalla</h2>
+  <p class="lead">Jerarquía fija: primario (navy sobre claro, dorado sobre navy) → secundario (contorno) → enlace de texto. Verde WhatsApp solo para enviar el formulario.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:36px">
+    <a class="btn" href="#heroe">Evaluar mi caso</a>
+    <a class="btn gold" href="#oferta">Solicitar la Auditoría US$49</a>
+    <a class="btn outline" href="#pasos">Ver cómo funciona en 4 pasos</a>
+    <a class="btn wa" href="#heroe">Enviar por WhatsApp</a>
+    <a class="textlink" href="#autoridad">Conocer al abogado</a>
+  </div>
+  <div style="background:var(--navy);padding:28px;border-radius:var(--r-card);display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:36px">
+    <a class="btn gold" href="#oferta">Solicitar la Auditoría US$49</a>
+    <a class="btn outline-light" href="#pasos">Ver cómo funciona</a>
+    <a class="textlink on-dark" href="#autoridad">Conocer al abogado</a>
+  </div>
+  <div class="grid2" style="max-width:640px">
+    <p class="field"><label for="c1">Nombre</label><input id="c1" type="text" placeholder="Su nombre" /></p>
+    <p class="field"><label for="c2">Nacionalidad</label><select id="c2"><option>Seleccione</option><option>Venezuela</option><option>Colombia</option></select></p>
+    <p class="field span2"><label for="c3">Cuéntenos brevemente su situación <small>(opcional)</small></label><textarea id="c3"></textarea></p>
+    <p class="field span2" style="margin:0"><a class="btn wa block" href="#heroe">Enviar por WhatsApp</a></p>
+  </div>
+  <p class="caption"><b>Campos:</b> alto 48 px, texto 16 px (evita el zoom de iOS), etiqueta arriba de 14 px, radio 8 px. <b>Chips:</b> <span class="tag">Gratuito</span> <span class="tag gold">Honorario único US$49</span></p>
+</div></section>
+
+<!-- ================= HÉROE ================= -->
+<section class="board-section navy" id="heroe"><div class="wrap">
+  <span class="eyebrow on-dark">Aplicación · Héroe de conversión</span>
+  <div class="hero" style="margin-top:12px">
+    <div>
+      <span class="eyebrow on-dark">Naturalización panameña · Orientación inicial gratuita</span>
+      <h1 class="h1">¿Puede solicitar la nacionalidad panameña? <em>Descúbralo con una evaluación jurídica seria</em>.</h1>
+      <p class="lead">Complete el formulario en un minuto y envíelo por WhatsApp. Recibirá una orientación inicial gratuita para saber si su caso puede avanzar a la Auditoría Jurídica de Caso (US$49) con el Lic. Alfonso Villarreal.</p>
+      <ul class="points">
+        <li>Sabrá si su caso puede avanzar antes de invertir tiempo y dinero en un trámite.</li>
+        <li>Orientación inicial gratuita y sin compromiso, directamente por WhatsApp.</li>
+        <li>Auditoría Jurídica de Caso: US$49, honorario único y transparente.</li>
+      </ul>
+      <div class="trust"><img src="perfil-villarreal-264.webp" alt="" width="56" height="56" /><p><strong>Lic. Alfonso Villarreal</strong> · Abogado idóneo en Panamá<br />Scotia Plaza, Piso 7 · Ciudad de Panamá</p></div>
+      <div class="hero-actions"><a class="btn gold" href="#oferta">Solicitar la Auditoría US$49</a><a class="textlink on-dark" href="#pasos">Ver cómo funciona en 4 pasos</a></div>
+      <p class="legal" style="margin-top:28px">Saber antes de empezar.</p>
+    </div>
+    <form class="card" onsubmit="return false" aria-label="Formulario (demostración)">
+      <p class="step">Paso 1 de 4 · Formulario breve</p>
+      <h2>Evalúe su situación</h2>
+      <p class="intro">Responda 5 preguntas breves. Toma aproximadamente un minuto.</p>
+      <div class="grid2">
+        <p class="field span2"><label for="f1">1. Nombre</label><input id="f1" type="text" placeholder="Su nombre" /></p>
+        <p class="field"><label for="f2">2. Nacionalidad</label><select id="f2"><option>Seleccione</option><option>Venezuela</option><option>Colombia</option><option>España</option></select></p>
+        <p class="field"><label for="f3">3. Situación migratoria</label><select id="f3"><option>Seleccione</option><option>Cédula E · residencia permanente</option><option>Residencia provisional</option></select></p>
+        <p class="field"><label for="f4">4. Tiempo de residencia</label><select id="f4"><option>Seleccione</option><option>Más de 5 años</option><option>Entre 3 y 5 años</option></select></p>
+        <p class="field"><label for="f5">5. Vínculo familiar</label><select id="f5"><option>Seleccione</option><option>Sin vínculo familiar</option><option>Cónyuge panameño(a)</option></select></p>
+      </div>
+      <div class="progress"><span>3 de 5 respondidas</span><div class="track"><i></i></div></div>
+      <a class="btn wa block" href="#componentes">Enviar por WhatsApp</a>
+      <p class="note">Al enviar se abre WhatsApp con su mensaje listo para que lo revise y lo envíe al +507 6255-7583. No guardamos sus datos ni enviamos spam.</p>
+    </form>
+  </div>
+  <p class="caption" style="color:var(--on-navy)"><b style="color:#fff">Sin fotografía hasta tener fotografía real.</b> El héroe se resuelve con navy sólido y tipografía. Cuando exista la sesión fotográfica (dirección en §9 del manual), la columna izquierda puede llevar la foto del abogado en su escritorio a sangre con un velo navy del 70 %; nunca una imagen de relleno.</p>
+</div></section>
+
+<!-- ================= AUTORIDAD ================= -->
+<section class="board-section" id="autoridad"><div class="wrap">
+  <span class="eyebrow">Aplicación · Ficha de autoridad</span>
+  <div class="auth" style="margin-top:12px">
+    <figure><img src="assets/foto-alfonso-villarreal.jpg" alt="Retrato del Lic. Alfonso Villarreal" width="480" height="480" /><figcaption>Retrato real. Sustituir por la toma en ventana 4:5 cuando exista.</figcaption></figure>
+    <div>
+      <span class="eyebrow">Quién evalúa su caso</span>
+      <h2 class="h2">Rigor jurídico, transparencia y acompañamiento responsable.</h2>
+      <p style="margin:0 0 8px;max-width:64ch">El Lic. Alfonso Villarreal dirige Naturalízate.pa, oficina legal en Ciudad de Panamá dedicada exclusivamente a la naturalización panameña. Cada caso se analiza de forma personalizada antes de recomendar cualquier trámite.</p>
+      <ul class="creds">
+        <li>Abogado idóneo en Panamá</li>
+        <li>Formación: <span class="pending">pendiente</span> universidad y año</li>
+        <li>Colegiatura: <span class="pending">pendiente</span></li>
+        <li>Años de práctica: <span class="pending">pendiente</span></li>
+        <li>Idiomas de atención: <span class="pending">pendiente</span></li>
+        <li>Despacho: Scotia Plaza, Piso 7 · Ciudad de Panamá</li>
+      </ul>
+      <blockquote class="quote">«Primero evaluamos su caso. Después determinamos si conviene iniciar el proceso.»</blockquote>
+      <div class="contactline">
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.1 7.4l-4.8 1.1 1.2-4.6A8.3 8.3 0 1 1 20.4 11.7Z"/></svg>WhatsApp +507 6255-7583</span>
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Scotia Plaza, Piso 7 · Av. Federico Boyd</span>
+        <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>villarreallawyers@proton.me</span>
+      </div>
+      <a class="btn" href="#heroe">Evaluar mi caso</a>&nbsp; <a class="textlink" href="#oferta">Solicitar la Auditoría US$49</a>
+    </div>
+  </div>
+  <p class="caption"><b>Composición 4/8 asimétrica</b>, sin tarjetas. Los datos marcados como <span class="pending">pendiente</span> se completan solo con información verificable del despacho; si no se proporcionan, la lista se reduce a lo que sí puede afirmarse.</p>
+</div></section>
+
+<!-- ================= 4 PASOS ================= -->
+<section class="board-section gray" id="pasos"><div class="wrap">
+  <span class="eyebrow">Aplicación · Recorrido en 4 pasos</span>
+  <h2 class="h2" style="margin-top:12px">Cuatro pasos claros <em style="font-style:italic">hasta la evaluación de su caso</em></h2>
+  <p class="lead">Sin llamadas en frío ni formularios interminables: usted controla cada paso desde WhatsApp y conoce el alcance y el costo antes de comprometerse.</p>
+  <ol class="steps">
+    <li><span class="num">01</span><div><h3 class="h3">Envíe su caso por WhatsApp</h3><p>Complete el formulario breve y envíe el mensaje que se abre en WhatsApp. Recibirá una orientación inicial gratuita para clasificar su situación.</p></div><span class="tag">Gratuito</span></li>
+    <li><span class="num">02</span><div><h3 class="h3">Coordine su Auditoría · US$49</h3><p>Si corresponde avanzar, le indicamos cómo reservar la llamada: honorario único de US$49, comprobante de pago, su nombre completo y su disponibilidad de día y horario.</p></div><span class="tag gold">Honorario único US$49</span></li>
+    <li><span class="num">03</span><div><h3 class="h3">Llamada con el Lic. Alfonso Villarreal</h3><p>Se agenda la llamada telefónica. Antes, comparta los documentos que tenga a mano para aprovechar al máximo la evaluación de su situación migratoria, riesgos y alternativas jurídicas.</p></div><span class="tag gold">Auditoría Jurídica de Caso</span></li>
+    <li><span class="num">04</span><div><h3 class="h3">Resultado y propuesta por escrito</h3><p>Si su caso es viable, recibirá una propuesta de honorarios independiente con alcance, etapas y forma de pago. Si existen obstáculos, le explicamos qué conviene regularizar antes de presentar.</p></div><span class="tag">Usted decide si contrata</span></li>
+  </ol>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px"><a class="btn" href="#heroe">Evaluar mi caso</a><a class="textlink" href="#oferta">¿Ya decidió evaluarse? Solicite la Auditoría US$49 directamente</a></div>
+  <p class="caption"><b>Lista editorial, no tarjetas.</b> Numeración grande en Playfair, una línea de separación entre pasos, texto limitado a 62 caracteres.</p>
+</div></section>
+
+<!-- ================= OFERTA ================= -->
+<section class="board-section navy" id="oferta"><div class="wrap">
+  <span class="eyebrow on-dark">Aplicación · Oferta</span>
+  <div class="offer" style="margin-top:12px">
+    <div>
+      <h2 class="h2" style="margin-top:0">Auditoría Jurídica de Caso</h2>
+      <p class="lead">Una evaluación profesional antes de iniciar su trámite de naturalización. Sabrá si su caso procede, qué riesgos tiene y qué necesitaría.</p>
+      <ul class="points">
+        <li>Análisis de su situación migratoria y de los antecedentes del caso.</li>
+        <li>Revisión de la documentación pertinente que usted comparta.</li>
+        <li>Identificación de riesgos, obstáculos y posibles alternativas jurídicas.</li>
+        <li>Orientación sobre requisitos y siguientes pasos.</li>
+      </ul>
+      <blockquote class="quote" style="background:transparent;border-color:var(--gold);color:#fff;padding:12px 0 12px 20px;margin-bottom:0">«Saber antes de empezar.»</blockquote>
+    </div>
+    <div class="card price">
+      <p class="label">Honorario único</p>
+      <p class="amount">US$49</p>
+      <p class="mode"><strong>Modalidad:</strong> llamada telefónica con el Lic. Alfonso Villarreal.</p>
+      <ul><li>Servicio profesional independiente de evaluación.</li><li>No incluye representación ni trámites posteriores.</li><li>Si su caso es viable, recibirá una propuesta por escrito.</li></ul>
+      <a class="btn gold block" href="#heroe">Solicitar la Auditoría US$49</a>
+      <p class="note" style="text-align:center;margin-top:10px">¿Prefiere empezar por una orientación gratuita? <a href="#heroe">Evalúe su caso con el formulario</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= ANTES / DESPUÉS ================= -->
+<section class="board-section" id="antes"><div class="wrap">
+  <span class="eyebrow">Comparación</span>
+  <h2 class="h2" style="margin-top:12px">El mismo contenido, con el sistema publicado y con el propuesto</h2>
+  <div class="ba">
+    <div class="panel now">
+      <h4>Sistema actual <span>Cuerpo 13 px · botón 11 px / 38 px · radio 2 px · lienzo 1040 px sobre gris</span></h4>
+      <p>Sabemos que una solicitud de naturalización no comienza con llenar un formulario. Primero es necesario entender la historia migratoria, las fechas de residencia, la documentación disponible y la situación particular de quien desea iniciar el trámite.</p>
+      <span class="btn-old">Evaluar mi situación →</span>
+      <small>La Auditoría Jurídica de Caso es un servicio profesional independiente.</small>
+    </div>
+    <div class="panel new">
+      <h4>Sistema propuesto <span>Cuerpo 16,5 px · botón 13 px / 46 px · radio 4 px · lienzo 1180 px a ancho completo</span></h4>
+      <p>Sabemos que una solicitud de naturalización no comienza con llenar un formulario. Primero es necesario entender la historia migratoria, las fechas de residencia, la documentación disponible y la situación particular de quien desea iniciar el trámite.</p>
+      <a class="btn" href="#heroe">Evaluar mi caso</a>
+      <small>La Auditoría Jurídica de Caso es un servicio profesional independiente.</small>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= ICONOS ================= -->
+<section class="board-section gray" id="iconos"><div class="wrap">
+  <span class="eyebrow">Sistema visual · 04</span>
+  <h2 class="h2" style="margin-top:12px">Iconografía: un set lineal, siempre con etiqueta</h2>
+  <p class="lead">Trazo 1,5 px, rejilla 24 px, extremos redondeados. Sustituye a los glifos tipográficos del pie (⌖ ◔ ✉ ↗). Nunca decorativos.</p>
+  <div class="icons">
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.1 7.4l-4.8 1.1 1.2-4.6A8.3 8.3 0 1 1 20.4 11.7Z"/><path d="M8.5 8.3c.4-.3.8-.2 1 .3l.8 1.8c.1.3.1.5-.1.8l-.6.8c.8 1.4 1.9 2.4 3.3 3.1l.7-.7c.3-.2.5-.3.8-.2l1.8.7c.5.2.6.6.3 1-.5.8-1.2 1.2-2.1 1.2-3.3-.1-7-3.5-7.1-6.9 0-.8.4-1.5 1.2-1.9Z"/></svg><figcaption>WhatsApp</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><figcaption>Teléfono</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><figcaption>Correo</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><figcaption>Ubicación</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><figcaption>Documento</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><figcaption>Verificación</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><figcaption>Calendario</figcaption></figure>
+    <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><figcaption>Reloj</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ================= CAMBIOS ================= -->
+<section class="board-section" id="cambios"><div class="wrap">
+  <span class="eyebrow">Si se aprueba</span>
+  <h2 class="h2" style="margin-top:12px">Qué cambiaría en el sitio (Etapa 5–7) y qué no</h2>
+  <ol class="changes">
+    <li><b>Escala tipográfica y lienzo:</b> cuerpo 16,5 px (16 móvil), H1 44 px, contenedor 1180 px a ancho completo, radios 12/8/4, botones 46 px.</li>
+    <li><b>Voz:</b> «usted» en sitio y WhatsApp; mensaje de bienvenida reescrito sin emojis.</li>
+    <li><b>Eslogan «Saber antes de empezar.»</b> como línea de apoyo en héroe, oferta y pie.</li>
+    <li><b>Ficha de autoridad</b> solo con las credenciales verificables que aporte el despacho.</li>
+    <li><b>Imaginería:</b> retirar foto IA y mapa esquemático; héroe sin foto hasta tener fotografía real; mapa real o enlace a Google Maps.</li>
+    <li><b>Iconos lineales</b> en el pie y en las filas de contacto.</li>
+    <li><b>Dorado en texto pequeño:</b> <code>#7A5E31</code> en lugar de <code>#8C6D3B</code>.</li>
+    <li><b>Estructura (Etapa 5):</b> fusión de secciones duplicadas y reducción del menú en la portada, según la auditoría.</li>
+    <li><b>No cambia:</b> logotipo, paleta base, precio US$49 visible, recorrido en 4 pasos, formulario → WhatsApp, ni ninguna afirmación jurídica.</li>
+  </ol>
+</div></section>
+
+</main>
+<footer class="board-foot"><div class="wrap">Propuesta visual · Etapa 2 del proyecto de marca · Naturalízate.pa · Archivo de demostración: no forma parte del sitio publicado, no está enlazado y lleva <code>noindex, nofollow</code>. Los campos y botones de esta página son demostrativos y no envían datos.</div></footer>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es-PA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plantilla de presentación — Auditoría Jurídica de Caso · Naturalízate.pa</title>
+<!--
+  PLANTILLA DE PRESENTACIÓN · Etapa 3 (propuesta)
+  · 8 diapositivas 16:9 (13,333 × 7,5 in) para acompañar la llamada de Auditoría o la reunión de propuesta.
+  · Se imprime a PDF (tamaño personalizado 13,333 × 7,5 in, márgenes «Ninguno») o se usa como guion visual.
+  · Reglas: una idea por diapositiva, un solo botón/acción por diapositiva, sin iconos decorativos, sin cifras inventadas.
+-->
+<style>
+  @font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400 900; src: url("../assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+  :root { --navy:#0D1B2A; --navy-mid:#1B3A57; --gold:#C5A572; --gold-text:#7A5E31; --slate:#5C6772; --on-navy:#C6D1DB; --ink:#212529; --line:#DEE2E6; --cream:#F8F4EC; --ok:#1E6B4A; --no:#8A3D3B; --serif:"Playfair Display", Georgia, serif; --sans: Inter, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #2B2F33; color: var(--ink); font: 400 18px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  .nota { max-width: 1280px; margin: 24px auto 0; padding: 12px 18px; background: #fff; border-left: 3px solid var(--gold); font-size: 14px; color: var(--slate); }
+  .nota b { color: var(--navy); }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: #fff; position: relative; overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,.35); page-break-after: always; }
+  .slide:last-child { page-break-after: auto; }
+  .slide.navy { background: var(--navy); color: #fff; }
+  .pad { position: absolute; inset: 0; padding: 64px 80px; display: flex; flex-direction: column; }
+  .brand { position: absolute; top: 40px; left: 80px; width: 210px; }
+  .brand img { width: 100%; height: auto; display: block; }
+  .mark { position: absolute; top: 36px; right: 80px; width: 40px; height: auto; }
+  .mark.gold { filter: none; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 16px; }
+  .navy .eyebrow { color: var(--gold); }
+  h1 { font: 500 60px/1.08 var(--serif); letter-spacing: -.01em; margin: 0 0 18px; max-width: 900px; color: var(--navy); }
+  h1 em { font-style: italic; color: var(--gold-text); } .navy h1 { color: #fff; max-width: 960px; } .navy h1 em { color: #D4B788; }
+  h2 { font: 500 44px/1.1 var(--serif); color: var(--navy); margin: 140px 0 20px; max-width: 900px; letter-spacing: -.01em; }
+  .navy h2 { color: #fff; }
+  p.lead { font-size: 22px; color: var(--slate); max-width: 760px; margin: 0 0 28px; line-height: 1.5; }
+  .navy p.lead { color: var(--on-navy); }
+  .content { margin-top: 36px; }
+  .cols { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
+  .cols.equal { grid-template-columns: 1fr 1fr; }
+  dl.ficha { display: grid; grid-template-columns: 220px 1fr; gap: 14px 24px; margin: 0; font-size: 20px; }
+  dl.ficha dt { color: var(--slate); font-size: 12px; text-transform: uppercase; letter-spacing: .14em; padding-top: 6px; }
+  dl.ficha dd { margin: 0; color: var(--navy); }
+  .big { font: 500 120px/1 var(--serif); color: var(--navy); margin: 0; letter-spacing: -.02em; }
+  .big small { font: italic 500 26px/1 var(--serif); color: var(--gold-text); display: block; margin-top: 10px; letter-spacing: 0; }
+  ul.big-list { list-style: none; margin: 0; padding: 0; }
+  ul.big-list li { font-size: 24px; line-height: 1.35; padding: 16px 0 16px 34px; border-top: 1px solid var(--line); position: relative; color: var(--navy); }
+  ul.big-list li:first-child { border-top: 0; }
+  ul.big-list li::before { content: ""; position: absolute; left: 0; top: 31px; width: 12px; height: 12px; background: var(--gold); }
+  ul.big-list li span { display: block; font-size: 17px; color: var(--slate); margin-top: 4px; }
+  .navy ul.big-list li { color: #fff; border-color: rgba(255,255,255,.12); } .navy ul.big-list li span { color: var(--on-navy); }
+  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .box h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .box.ok h4 { color: var(--ok); } .box.no h4 { color: var(--no); } .box.warn h4 { color: var(--gold-text); }
+  .box ul { margin: 0; padding-left: 18px; font-size: 18px; color: var(--navy); } .box li { margin: 6px 0; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 19px; }
+  table.t th { text-align: left; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); padding: 8px 10px; border-bottom: 1px solid var(--navy); }
+  table.t td { padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t td.r { text-align: right; white-space: nowrap; }
+  .navy table.t th { color: var(--on-navy); border-color: var(--gold); } .navy table.t td { border-color: rgba(255,255,255,.12); color: #fff; }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  ol.steps li:first-child { border-top: 0; }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); font: 500 40px/1 var(--serif); color: var(--gold-text); }
+  ol.steps b { display: block; font-size: 22px; color: var(--navy); } ol.steps span { color: var(--slate); font-size: 17px; }
+  .navy ol.steps li { border-color: rgba(255,255,255,.12); } .navy ol.steps li::before { color: var(--gold); } .navy ol.steps b { color: #fff; } .navy ol.steps span { color: var(--on-navy); }
+  .cta { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .navy .cta { border-color: rgba(255,255,255,.14); }
+  .btn { display: inline-flex; align-items: center; min-height: 56px; padding: 12px 28px; background: var(--navy); color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: 4px; }
+  .navy .btn { background: var(--gold); color: var(--navy); }
+  .cta .side { font-size: 16px; color: var(--slate); } .navy .cta .side { color: var(--on-navy); }
+  .cta .side b { color: var(--navy); } .navy .cta .side b { color: #fff; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; font-size: 12px; color: var(--slate); display: flex; justify-content: space-between; }
+  .navy .foot { color: var(--on-navy); }
+  .campo { display: inline; padding: 0 4px; border-bottom: 1px dashed var(--gold); color: var(--slate); font-style: italic; }
+  .navy .campo { color: var(--on-navy); }
+  .slogan { font: italic 500 28px/1.3 var(--serif); color: var(--gold-text); } .navy .slogan { color: var(--gold); }
+  @media print { @page { size: 13.333in 7.5in; margin: 0 } body { background: #fff } .nota { display: none } .slide { margin: 0; box-shadow: none } }
+</style>
+</head>
+<body>
+<div class="nota"><b>Plantilla · Etapa 3 (propuesta).</b> Ocho diapositivas 16:9 para la llamada de Auditoría o la reunión de propuesta. Los campos <span class="campo">[entre corchetes]</span> se rellenan por caso. Imprimir a PDF con tamaño personalizado 13,333 × 7,5 in y márgenes «Ninguno».</div>
+
+<!-- 1 · PORTADA -->
+<section class="slide navy">
+  <div class="brand"><img src="svg/logotipo-oscuro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-oro.svg" alt="">
+  <div class="pad">
+    <div class="eyebrow" style="margin-top:150px">Auditoría Jurídica de Caso · <span class="campo">[fecha]</span></div>
+    <h1>Su caso, <em>evaluado antes de empezar</em></h1>
+    <p class="lead">Preparado para <span class="campo">[Nombre del cliente]</span> · Lic. Alfonso Villarreal, abogado</p>
+    <div class="foot"><span>Documento privado y confidencial</span><span>Naturalízate.pa · Ciudad de Panamá</span></div>
+  </div>
+</section>
+
+<!-- 2 · HOY -->
+<section class="slide">
+  <div class="brand"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-navy.svg" alt="">
+  <div class="pad">
+    <h2>En los próximos veinte minutos</h2>
+    <div class="content">
+      <ul class="big-list">
+        <li>Su situación, tal como la entendemos<span>Para corregir cualquier dato antes de opinar.</span></li>
+        <li>Lo que encontramos<span>Requisito por requisito: qué cumple, qué falta, qué no se puede acreditar todavía.</span></li>
+        <li>Riesgos y alternativas<span>Lo que puede retrasar o impedir la solicitud, y qué lo resuelve.</span></li>
+        <li>Recomendación y siguientes pasos<span>Una sola recomendación, con la razón en una frase. Usted decide.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SU SITUACIÓN -->
+<section class="slide">
+  <div class="brand"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-navy.svg" alt="">
+  <div class="pad">
+    <h2>Su situación, tal como la entendemos</h2>
+    <div class="content cols">
+      <dl class="ficha">
+        <dt>Nacionalidad</dt><dd><span class="campo">[país]</span></dd>
+        <dt>Residencia en Panamá</dt><dd>Desde <span class="campo">[mes/año]</span> — <span class="campo">[X]</span> años</dd>
+        <dt>Estatus migratorio</dt><dd><span class="campo">[permanente / provisional]</span> · <span class="campo">[cédula E]</span></dd>
+        <dt>Vínculo familiar</dt><dd><span class="campo">[sin vínculo / cónyuge panameño(a) / hijo(a) panameño(a)]</span></dd>
+        <dt>Documentos recibidos</dt><dd><span class="campo">[n]</span> · revisados el <span class="campo">[fecha]</span></dd>
+      </dl>
+      <div>
+        <p class="big"><span class="campo">[X]</span><small>años de residencia acreditados</small></p>
+        <p style="font-size:17px;color:var(--slate);margin:22px 0 0">Si algún dato no es correcto, dígalo ahora: la recomendación depende de esto.</p>
+      </div>
+    </div>
+    <div class="cta"><span class="side">Todo lo que sigue se basa en estos datos y en los documentos recibidos.</span></div>
+  </div>
+</section>
+
+<!-- 4 · LO QUE ENCONTRAMOS -->
+<section class="slide">
+  <div class="brand"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-navy.svg" alt="">
+  <div class="pad">
+    <h2>Lo que encontramos</h2>
+    <div class="content status">
+      <div class="box ok"><h4>Cumple</h4><ul><li><span class="campo">[Requisito]</span></li><li><span class="campo">[Requisito]</span></li><li><span class="campo">[Requisito]</span></li></ul></div>
+      <div class="box warn"><h4>Cumple con salvedades</h4><ul><li><span class="campo">[Requisito — qué falta y cómo se resuelve]</span></li><li><span class="campo">[Requisito]</span></li></ul></div>
+      <div class="box no"><h4>No cumple / no acreditado</h4><ul><li><span class="campo">[Requisito — por qué]</span></li></ul></div>
+      <div class="box"><h4>Documentación</h4><ul><li><span class="campo">[Consistente / inconsistencias: nombres, fechas]</span></li><li><span class="campo">[Vigencias por renovar]</span></li></ul></div>
+    </div>
+    <div class="cta"><span class="side">Vía evaluada: <b><span class="campo">[naturalización por residencia / vínculo familiar]</span></b> · normativa a la fecha del informe.</span></div>
+  </div>
+</section>
+
+<!-- 5 · RIESGOS -->
+<section class="slide">
+  <div class="brand"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-navy.svg" alt="">
+  <div class="pad">
+    <h2>Riesgos y qué los resuelve</h2>
+    <div class="content">
+      <table class="t">
+        <thead><tr><th style="width:36%">Riesgo</th><th style="width:12%">Gravedad</th><th>Qué lo resuelve</th></tr></thead>
+        <tbody>
+          <tr><td><span class="campo">[Riesgo 1]</span></td><td><span class="campo">[Alta / media / baja]</span></td><td><span class="campo">[Acción]</span></td></tr>
+          <tr><td><span class="campo">[Riesgo 2]</span></td><td><span class="campo">[ ]</span></td><td><span class="campo">[Acción]</span></td></tr>
+          <tr><td><span class="campo">[Riesgo 3]</span></td><td><span class="campo">[ ]</span></td><td><span class="campo">[Acción]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cta"><span class="side">Ningún riesgo se oculta: si uno de ellos impide presentar hoy, lo verá en la recomendación.</span></div>
+  </div>
+</section>
+
+<!-- 6 · RECOMENDACIÓN -->
+<section class="slide navy">
+  <div class="brand"><img src="svg/logotipo-oscuro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-oro.svg" alt="">
+  <div class="pad">
+    <div class="eyebrow" style="margin-top:120px">Recomendación</div>
+    <h1 style="font-size:52px"><span class="campo">[Procede presentar / Procede después de regularizar … / No procede en este momento]</span></h1>
+    <p class="lead" style="margin-top:24px"><span class="campo">[La razón, en una frase. Si no procede: qué conviene hacer antes de volver a evaluar.]</span></p>
+    <div class="cta"><span class="side">Esta es una opinión jurídica sobre su caso, no una garantía de resultado.</span></div>
+  </div>
+</section>
+
+<!-- 7 · HONORARIOS Y PASOS -->
+<section class="slide">
+  <div class="brand"><img src="svg/logotipo-claro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-navy.svg" alt="">
+  <div class="pad">
+    <h2>Si decide continuar: honorarios y pasos</h2>
+    <div class="content cols">
+      <table class="t">
+        <thead><tr><th>Concepto</th><th class="r">Honorarios</th></tr></thead>
+        <tbody>
+          <tr><td>Auditoría Jurídica de Caso</td><td class="r">US$49 · pagada</td></tr>
+          <tr><td>Servicios profesionales — etapas 1 y 2</td><td class="r"><span class="campo">[US$]</span></td></tr>
+          <tr><td>Servicios profesionales — etapas 3 y 4</td><td class="r"><span class="campo">[US$]</span></td></tr>
+          <tr><td><b>Total</b> <span style="font-size:14px;color:var(--slate)">(sin tasas ni gastos de terceros)</span></td><td class="r"><b><span class="campo">[US$]</span></b></td></tr>
+        </tbody>
+      </table>
+      <ol class="steps">
+        <li><div><b>Firma de la propuesta</b><span>Por escrito o por correo.</span></div></li>
+        <li><div><b>Pago inicial y documentos</b><span>Lista personalizada en 24 horas hábiles <span class="campo">[confirmar]</span>.</span></div></li>
+        <li><div><b>Poder y solicitud</b><span>Revisamos cada dato antes de firmar.</span></div></li>
+        <li><div><b>Presentación y seguimiento</b><span>Comprobante e informes periódicos.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CIERRE -->
+<section class="slide navy">
+  <div class="brand"><img src="svg/logotipo-oscuro.svg" alt="Naturalízate.pa"></div>
+  <img class="mark" src="svg/isotipo-oro.svg" alt="">
+  <div class="pad">
+    <h2 style="margin-top:120px">Usted decide, con la información en la mano</h2>
+    <p class="lead">Recibirá esta recomendación por escrito con la propuesta de honorarios. No hay compromiso hasta que usted la firme.</p>
+    <div class="slogan" style="margin-top:8px">Saber antes de empezar.</div>
+    <div class="cta">
+      <span class="side"><b>Lic. Alfonso Villarreal</b> · WhatsApp +507 6255-7583 · villarreallawyers@proton.me · Scotia Plaza, Piso 7 · Ciudad de Panamá</span>
+      <a class="btn" href="#">Aceptar la propuesta</a>
+    </div>
+  </div>
+</section>
+</body>
+</html>
